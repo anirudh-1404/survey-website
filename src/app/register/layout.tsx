@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Create Account — PULSE",
-  description: "Register for a verified PULSE citizen account to cast verified votes and participate in editorial discussions.",
+  title: "Create Account",
+  description: "Register for a verified SayNow citizen account to cast verified votes and participate in editorial discussions.",
   robots: {
     index: false,
     follow: false,

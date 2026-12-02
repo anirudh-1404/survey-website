@@ -366,7 +366,7 @@ export default function AdminBlogsPage() {
                 ? `No articles matched your query "${searchQuery}".`
                 : statusFilter !== "all"
                 ? `No articles currently saved as ${statusFilter}.`
-                : "Create your first publication to begin building the PULSE blog."}
+                : "Create your first publication to begin building the SayNow blog."}
             </p>
             {!searchQuery && statusFilter === "all" && (
               <Link

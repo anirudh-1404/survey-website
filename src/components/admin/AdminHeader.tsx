@@ -13,7 +13,7 @@ interface AdminHeaderProps {
 
 export function AdminHeader({
   onOpenMobileMenu,
-  title = "PULSE Editorial Administration",
+  title = "SayNow Editorial Administration",
   user,
 }: AdminHeaderProps) {
   const router = useRouter();

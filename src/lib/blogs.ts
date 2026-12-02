@@ -31,12 +31,12 @@ export function mapBlogToUI(
     typeof author === "object" && author !== null
       ? {
           id: author._id ? author._id.toString() : "unknown",
-          name: author.name || "PULSE Editorial Staff",
+          name: author.name || "SayNow Editorial Staff",
           role: author.role || "admin",
         }
       : {
           id: typeof author === "string" ? author : "unknown",
-          name: "PULSE Editorial Staff",
+          name: "SayNow Editorial Staff",
           role: "admin" as const,
         };
 

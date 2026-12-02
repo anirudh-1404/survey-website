@@ -59,7 +59,7 @@ export default function ContactUsPage() {
             <p className="leading-relaxed">
               <strong className="text-zinc-300">Data Confidentiality:</strong> All
               submissions are received directly into a restricted administrative queue.
-              PULSE never shares, sells, or publicly disseminates correspondent contact
+              SayNow never shares, sells, or publicly disseminates correspondent contact
               details without explicit authorization.
             </p>
           </div>

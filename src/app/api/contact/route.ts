@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({
         success: true,
         message:
-          "Thank you. Your message has been securely submitted to the PULSE editorial team.",
+          "Thank you. Your message has been securely submitted to the SayNow editorial team.",
       });
     }
 
@@ -148,7 +148,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       message:
-        "Thank you. Your message has been securely submitted to the PULSE editorial team.",
+        "Thank you. Your message has been securely submitted to the SayNow editorial team.",
     });
   } catch (error) {
     const errMessage =

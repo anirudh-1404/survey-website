@@ -138,7 +138,7 @@ export function ContactForm() {
           </h2>
           <p className="mx-auto max-w-md text-sm leading-relaxed text-zinc-300">
             Thank you for reaching out. Your communication has been securely
-            logged into the PULSE editorial queue. Our investigative team
+            logged into the SayNow editorial queue. Our investigative team
             evaluates every transmission according to our non-partisan standards.
           </p>
         </div>

@@ -6,8 +6,8 @@ import { Footer } from "@/components/layout/Footer";
 import { ProfileClient } from "@/components/profile/ProfileClient";
 
 export const metadata: Metadata = {
-  title: "My Profile — PULSE",
-  description: "Manage your PULSE citizen profile and account security settings.",
+  title: "My Profile",
+  description: "Manage your SayNow citizen profile and account security settings.",
   robots: {
     index: false,
     follow: false,

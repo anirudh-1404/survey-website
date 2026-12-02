@@ -593,7 +593,7 @@ export default function AdminContactSubmissionsPage() {
 
               <a
                 href={`mailto:${selectedSubmission.email}?subject=${encodeURIComponent(
-                  `Re: ${selectedSubmission.subject} — PULSE Research`
+                  `Re: ${selectedSubmission.subject} — SayNow Research`
                 )}`}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-rose-500 transition-colors self-start sm:self-auto shrink-0"
               >

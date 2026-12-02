@@ -94,7 +94,7 @@ export default async function BlogsIndexPage({ searchParams }: BlogsPageProps) {
             <div className="mx-auto max-w-3xl text-center space-y-4">
               <div className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-950/20 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-rose-300">
                 <BookOpen className="h-3.5 w-3.5" />
-                <span>PULSE Research & Editorial Journal</span>
+                <span>SayNow Research & Editorial Journal</span>
               </div>
 
               <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl leading-tight">
@@ -203,7 +203,7 @@ export default async function BlogsIndexPage({ searchParams }: BlogsPageProps) {
                         <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-rose-950/20 via-[#0a0c14] to-[#121524] p-8 text-center">
                           <BookOpen className="h-12 w-12 text-rose-500/40 mb-3" />
                           <span className="text-xs font-semibold text-zinc-500 uppercase tracking-widest">
-                            PULSE Research Lead
+                            SayNow Research Lead
                           </span>
                         </div>
                       )}

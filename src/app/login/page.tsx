@@ -100,7 +100,7 @@ function LoginForm() {
             <span>Verified Citizen Access</span>
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-white">
-            Sign in to PULSE
+            Sign in to SayNow
           </h1>
           <p className="text-xs text-zinc-400">
             Access authenticated ballots, verify votes, and track your civic insights.
@@ -254,7 +254,7 @@ function LoginForm() {
       </div>
 
       <div className="text-center text-[11px] text-zinc-500">
-        PULSE Secure Authentication • HttpOnly encrypted session cookie
+        SayNow Secure Authentication • HttpOnly encrypted session cookie
       </div>
     </div>
   );
@@ -300,7 +300,7 @@ export default function LoginPage() {
 
       {/* Mini footer */}
       <footer className="border-t border-white/10 py-4 text-center text-xs text-zinc-500">
-        © 2026 PULSE Research Initiative. All rights reserved.
+        © 2026 SayNow. All rights reserved.
       </footer>
     </div>
   );
