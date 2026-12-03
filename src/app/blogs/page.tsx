@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { absoluteUrl } from "@/lib/site-url";
 import { LANGUAGE_OPTIONS, SupportedLanguage } from "@/lib/language";
+import { BLOG_TOPIC_INTROS } from "@/components/layout/TopicBar";
 
 interface BlogsPageProps {
   searchParams: Promise<{ page?: string; category?: string; lang?: string }>;
@@ -98,12 +99,14 @@ export default async function BlogsIndexPage({ searchParams }: BlogsPageProps) {
               </div>
 
               <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl leading-tight">
-                Empirical Analyses & Investigative Dispatches
+                {selectedCategory !== "All"
+                  ? `${selectedCategory} — Analyses & Dispatches`
+                  : "Empirical Analyses & Investigative Dispatches"}
               </h1>
 
               <p className="text-base text-zinc-400 sm:text-lg leading-relaxed max-w-2xl mx-auto">
-                Evidence-based investigations, statistical methodology breakdowns, and
-                civil arguments evaluating key global opinion trajectories.
+                {(selectedCategory !== "All" && BLOG_TOPIC_INTROS[selectedCategory]) ||
+                  "Evidence-based investigations, statistical methodology breakdowns, and civil arguments evaluating key global opinion trajectories."}
               </p>
             </div>
 

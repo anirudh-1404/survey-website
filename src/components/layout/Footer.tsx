@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { FileText, Info } from "lucide-react";
 import { SayNowLogo } from "@/components/layout/SayNowLogo";
 
 export function Footer() {
@@ -8,45 +7,72 @@ export function Footer() {
   return (
     <footer className="mt-auto border-t border-white/10 bg-[#07080c] text-zinc-400">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-4 lg:gap-12">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-5 lg:gap-10">
           {/* Brand and Mission */}
           <div className="space-y-4 md:col-span-2">
             <SayNowLogo iconClassName="h-7 w-7" textClassName="text-xl" />
-            <p className="max-w-md text-sm leading-relaxed text-zinc-400">
-              An independent, non-partisan public opinion platform tracking civic
-              sentiment on pivotal global developments, emerging technologies, and
-              socioeconomic policy debates.
+            <p className="max-w-sm text-sm leading-relaxed text-zinc-400">
+              An independent, non-partisan civic-opinion platform for India —
+              running public polls and explainers in English, हिन्दी, and
+              ਪੰਜਾਬੀ.
             </p>
           </div>
 
-          {/* Platform Links */}
+          {/* Explore Links */}
           <div className="space-y-3">
             <h3 className="text-xs font-semibold tracking-wider text-zinc-200 uppercase">
-              Platform
+              Explore
+            </h3>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link href="/polls" className="transition-colors hover:text-white">
+                  Polls
+                </Link>
+              </li>
+              <li>
+                <Link href="/blogs" className="transition-colors hover:text-white">
+                  Analysis
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/polls?category=Politics+%26+Governance"
+                  className="transition-colors hover:text-white"
+                >
+                  Topics
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* About Links */}
+          <div className="space-y-3">
+            <h3 className="text-xs font-semibold tracking-wider text-zinc-200 uppercase">
+              About
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
-                  href="/"
+                  href="/about-us"
                   className="transition-colors hover:text-white"
                 >
-                  Home
+                  About Us
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/polls"
+                  href="/editorial-policy"
                   className="transition-colors hover:text-white"
                 >
-                  Public Opinion Polls
+                  Editorial Policy
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/blogs"
+                  href="/editorial-policy#polling-methodology"
                   className="transition-colors hover:text-white"
                 >
-                  Editorial & Analyses
+                  Polling Methodology
                 </Link>
               </li>
               <li>
@@ -60,28 +86,39 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Standards & Governance */}
+          {/* Legal Links */}
           <div className="space-y-3">
             <h3 className="text-xs font-semibold tracking-wider text-zinc-200 uppercase">
-              Standards & Integrity
+              Legal
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
-                  href="/#how-it-works"
-                  className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors"
+                  href="/privacy-policy"
+                  className="transition-colors hover:text-white"
                 >
-                  <Info className="h-3.5 w-3.5 text-zinc-400" />
-                  Polling Methodology
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="transition-colors hover:text-white">
+                  Terms of Use
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/contact-us"
-                  className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors"
+                  href="/disclaimer"
+                  className="transition-colors hover:text-white"
                 >
-                  <FileText className="h-3.5 w-3.5 text-zinc-400" />
-                  Editorial Inquiries
+                  Disclaimer
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/privacy-policy#grievance"
+                  className="transition-colors hover:text-white"
+                >
+                  Grievance Officer
                 </Link>
               </li>
             </ul>
@@ -91,17 +128,17 @@ export function Footer() {
         {/* Bottom Bar & Disclaimer */}
         <div className="mt-12 border-t border-white/10 pt-8 space-y-4">
           <p className="text-[11px] leading-relaxed text-zinc-400 max-w-4xl">
-            <span className="font-semibold text-zinc-300">Disclaimer:</span> Opinions
-            and votes expressed across polls, community chats, and user discussions
-            represent individual citizen viewpoints and do not reflect the official
-            stance of SayNow. Editorial content is published for informational and civic
-            discourse purposes only.
+            <span className="font-semibold text-zinc-300">Disclaimer:</span>{" "}
+            Opinions and votes expressed across polls, community chats, and user
+            discussions represent individual citizen viewpoints and do not reflect
+            the official stance of SayNow. Editorial content is published for
+            informational and civic discourse purposes only.
           </p>
 
           <div className="flex flex-col items-center justify-between pt-4 border-t border-white/5 text-xs text-zinc-400 sm:flex-row gap-2">
-            <p>© {currentYear} SayNow. All rights reserved.</p>
-            <p className="text-zinc-400">
-              Empirical Public Opinion Platform • Verified Civic Sentiment
+            <p>
+              © {currentYear} SayNow. All rights reserved. Poll results reflect
+              participating users only and are not scientific surveys.
             </p>
           </div>
         </div>

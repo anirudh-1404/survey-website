@@ -4,6 +4,7 @@ import { Hero } from "@/components/home/Hero";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { FeaturedPoll } from "@/components/polls/FeaturedPoll";
 import { LatestPollsSection } from "@/components/polls/LatestPollsSection";
+import { MostVotedPollsSection } from "@/components/home/MostVotedPollsSection";
 import { AboutPulse } from "@/components/home/AboutPulse";
 import { RecentBlogsSection } from "@/components/home/RecentBlogsSection";
 import { getPublishedPolls, getFeaturedPoll } from "@/lib/polls";
@@ -59,7 +60,7 @@ export default async function HomePage() {
     const [dbFeatured, dbPublished, blogsRes] = await Promise.all([
       getFeaturedPoll(),
       getPublishedPolls({ limit: 12 }),
-      getPublishedBlogs({ limit: 3 }),
+      getPublishedBlogs({ limit: 6 }),
     ]);
 
     if (dbFeatured) {
@@ -91,6 +92,11 @@ export default async function HomePage() {
       "An independent, modern public-opinion platform where verified citizens debate and vote on news-shaping issues, policy developments, and global affairs.",
   };
 
+  const mostVotedPolls = [...latestPolls]
+    .filter((p) => (p.totalVotes || 0) > 0)
+    .sort((a, b) => (b.totalVotes || 0) - (a.totalVotes || 0))
+    .slice(0, 3);
+
   return (
     <div className="flex min-h-screen flex-col bg-[#090a0f] text-zinc-100">
       <script
@@ -112,6 +118,9 @@ export default async function HomePage() {
 
         {/* 4. Latest Polls Section (Database-Backed) */}
         <LatestPollsSection polls={latestPolls} />
+
+        {/* 4.5 Most Voted Polls Section */}
+        <MostVotedPollsSection polls={mostVotedPolls} />
 
         {/* 5. About PULSE Section */}
         <AboutPulse />

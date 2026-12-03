@@ -5,14 +5,16 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BlogViewTracker } from "@/components/blogs/BlogViewTracker";
 import { getPublishedBlogBySlug, getPublishedBlogs, renderEditorialHtml } from "@/lib/blogs";
+import { getPublishedPolls } from "@/lib/polls";
 import {
-  ArrowLeft,
   Calendar,
   Clock,
   Tag,
   ChevronRight,
   BookOpen,
   Image as ImageIcon,
+  User,
+  BarChart3,
 } from "lucide-react";
 import { connection } from "next/server";
 import { getSiteUrl, absoluteUrl } from "@/lib/site-url";
@@ -94,34 +96,81 @@ export default async function BlogPostDetailPage({ params }: BlogPageProps) {
 
   const sanitizedContent = renderEditorialHtml(blog.content);
 
-  // Fetch 3 related published articles from the same category or general feed
-  const relatedResponse = await getPublishedBlogs({
-    category: blog.category,
-    limit: 4,
-  });
+  // Fetch 3 related published articles from the same category + 3 active polls
+  const [relatedResponse, relatedPolls] = await Promise.all([
+    getPublishedBlogs({
+      category: blog.category,
+      limit: 4,
+    }),
+    getPublishedPolls({ limit: 3 }).catch(() => []),
+  ]);
   const relatedArticles = relatedResponse.blogs
     .filter((b) => b.id !== blog.id)
     .slice(0, 3);
 
   const siteUrl = getSiteUrl();
+  const articleUrl = `${siteUrl}/blogs/${blog.slug}`;
+  const publishedDate = blog.publishedAt || blog.createdAt;
+  const updatedDate = blog.updatedAt || blog.createdAt;
+  const showLastUpdated =
+    new Date(updatedDate).getTime() - new Date(publishedDate).getTime() >
+    24 * 60 * 60 * 1000;
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "NewsArticle",
+    "@type": "Article",
     headline: blog.title,
     description: blog.excerpt,
     articleSection: blog.category,
-    datePublished: blog.publishedAt || blog.createdAt,
-    dateModified: blog.updatedAt || blog.createdAt,
+    datePublished: publishedDate,
+    dateModified: updatedDate,
+    mainEntityOfPage: articleUrl,
     image: blog.imageUrl ? [blog.imageUrl] : undefined,
     author: {
-      "@type": "Organization",
-      name: "SayNow Editorial Staff",
+      "@type": "Person",
+      name: "Rishabh Loomba",
+      url: `${siteUrl}/about-us#author-rishabh-loomba`,
     },
     publisher: {
       "@type": "Organization",
       name: "SayNow",
       url: siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/saynow-icon.svg`,
+      },
     },
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: siteUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Analysis",
+        item: `${siteUrl}/blogs`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: blog.category,
+        item: `${siteUrl}/blogs?category=${encodeURIComponent(blog.category)}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 4,
+        name: blog.title,
+        item: articleUrl,
+      },
+    ],
   };
 
   return (
@@ -131,26 +180,44 @@ export default async function BlogPostDetailPage({ params }: BlogPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <BlogViewTracker slug={blog.slug} />
       <Navbar />
 
       <main className="flex-1 pb-20">
         {/* Navigation Breadcrumb Bar */}
-        <div className="border-b border-white/10 bg-[#0c0e15] py-4">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <Link
-              href="/blogs"
-              className="inline-flex items-center gap-2 text-xs font-medium text-zinc-400 hover:text-white transition-colors group"
-            >
-              <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
-              <span>Back to all publications</span>
+        <nav
+          aria-label="Breadcrumb"
+          className="border-b border-white/10 bg-[#0c0e15] py-3.5"
+        >
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 flex flex-wrap items-center gap-1.5 text-xs text-zinc-400">
+            <Link href="/" className="hover:text-white transition-colors">
+              Home
             </Link>
+            <ChevronRight className="h-3 w-3 text-zinc-600 shrink-0" />
+            <Link href="/blogs" className="hover:text-white transition-colors">
+              Analysis
+            </Link>
+            <ChevronRight className="h-3 w-3 text-zinc-600 shrink-0" />
+            <Link
+              href={`/blogs?category=${encodeURIComponent(blog.category)}`}
+              className="hover:text-white transition-colors"
+            >
+              {blog.category}
+            </Link>
+            <ChevronRight className="h-3 w-3 text-zinc-600 shrink-0" />
+            <span className="text-zinc-200 font-medium truncate max-w-[220px] sm:max-w-sm">
+              {blog.title}
+            </span>
           </div>
-        </div>
+        </nav>
 
         {/* Article Header & Main Column */}
         <article className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 space-y-8">
-          {/* Metadata pill row */}
+          {/* Metadata & Author Byline */}
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <span className="rounded bg-rose-950/60 px-3 py-1 font-bold tracking-wider text-rose-300 uppercase border border-rose-900/40">
               {blog.category}
@@ -158,20 +225,24 @@ export default async function BlogPostDetailPage({ params }: BlogPageProps) {
 
             <span className="text-zinc-500">•</span>
 
+            <Link
+              href="/about-us#author-rishabh-loomba"
+              className="inline-flex items-center gap-1.5 text-zinc-200 hover:text-rose-300 font-medium transition-colors"
+            >
+              <User className="h-3.5 w-3.5 text-rose-400" />
+              <span>By Rishabh Loomba, Editor</span>
+            </Link>
+
+            <span className="text-zinc-500">•</span>
+
             <span className="flex items-center gap-1 text-zinc-400">
               <Calendar className="h-3.5 w-3.5 text-zinc-500" />
               <span>
-                {blog.publishedAt
-                  ? new Date(blog.publishedAt).toLocaleDateString("en-US", {
-                      month: "long",
-                      day: "numeric",
-                      year: "numeric",
-                    })
-                  : new Date(blog.createdAt).toLocaleDateString("en-US", {
-                      month: "long",
-                      day: "numeric",
-                      year: "numeric",
-                    })}
+                {new Date(publishedDate).toLocaleDateString("en-US", {
+                  month: "short",
+                  day: "numeric",
+                  year: "numeric",
+                })}
               </span>
             </span>
 
@@ -181,6 +252,20 @@ export default async function BlogPostDetailPage({ params }: BlogPageProps) {
               <Clock className="h-3.5 w-3.5 text-zinc-500" />
               <span>{blog.readingTimeMinutes || 3} min read</span>
             </span>
+
+            {showLastUpdated && (
+              <>
+                <span className="text-zinc-500">•</span>
+                <span className="text-zinc-400">
+                  Last updated:{" "}
+                  {new Date(updatedDate).toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                </span>
+              </>
+            )}
           </div>
 
           {/* Headline */}
@@ -308,6 +393,61 @@ export default async function BlogPostDetailPage({ params }: BlogPageProps) {
                         <ChevronRight className="h-3 w-3" />
                       </Link>
                     </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Related Polls Section */}
+        {relatedPolls.length > 0 && (
+          <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-14 pt-10 border-t border-white/10">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="text-xs font-bold tracking-widest text-zinc-400 uppercase flex items-center gap-1.5">
+                  <BarChart3 className="h-3.5 w-3.5 text-rose-500" />
+                  <span>Have Your Say</span>
+                </h2>
+                <p className="text-xl font-bold tracking-tight text-white mt-1">
+                  Active Public Opinion Polls
+                </p>
+              </div>
+              <Link
+                href="/polls"
+                className="text-xs font-semibold text-rose-400 hover:text-rose-300 transition-colors"
+              >
+                Explore all polls →
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {relatedPolls.map((poll) => (
+                <article
+                  key={poll.id}
+                  className="group rounded-xl border border-white/10 bg-[#0d0f17] p-5 flex flex-col justify-between space-y-4 hover:border-white/20 transition-colors"
+                >
+                  <div className="space-y-2">
+                    <span className="inline-block rounded bg-rose-950/40 px-2 py-0.5 text-[10px] font-semibold text-rose-300 uppercase tracking-wider border border-rose-900/40">
+                      {poll.category}
+                    </span>
+                    <h3 className="text-sm font-bold text-white group-hover:text-rose-400 transition-colors line-clamp-2">
+                      <Link href={`/polls/${poll.id}`}>{poll.title}</Link>
+                    </h3>
+                    <p className="text-xs text-zinc-400 line-clamp-2 leading-relaxed">
+                      {poll.summary}
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-white/5 flex items-center justify-between text-xs text-zinc-400">
+                    <span>{poll.status}</span>
+                    <Link
+                      href={`/polls/${poll.id}`}
+                      className="text-rose-400 hover:text-rose-300 font-semibold inline-flex items-center gap-1"
+                    >
+                      <span>Vote Now</span>
+                      <ChevronRight className="h-3 w-3" />
+                    </Link>
                   </div>
                 </article>
               ))}

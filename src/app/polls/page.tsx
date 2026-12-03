@@ -8,6 +8,7 @@ import { Poll } from "@/types/poll";
 import { Layers, BarChart3, HelpCircle, Globe } from "lucide-react";
 import { absoluteUrl } from "@/lib/site-url";
 import { LANGUAGE_OPTIONS, SupportedLanguage } from "@/lib/language";
+import { TopicBar, POLL_TOPICS } from "@/components/layout/TopicBar";
 
 interface PollsPageProps {
   searchParams: Promise<{ category?: string; status?: string; lang?: string }>;
@@ -71,15 +72,34 @@ export default async function PollsListingPage({ searchParams }: PollsPageProps)
     polls = [];
   }
 
+  // Check if any closed polls exist so we don't show an empty Closed filter
+  const hasClosedPolls = polls.some((poll) => poll.status === "Closed");
+  const statusOptions = hasClosedPolls
+    ? (["All", "Open", "Closed"] as const)
+    : (["All", "Open"] as const);
+
   // Filter by status if requested
   const filteredPolls = polls.filter((poll) => {
     if (selectedStatus === "All") return true;
     return poll.status === selectedStatus;
   });
 
+  const activeTopicIntro =
+    selectedCategory !== "All"
+      ? POLL_TOPICS.find(
+          (t) => t.value.toLowerCase() === selectedCategory.toLowerCase()
+        )?.intro
+      : undefined;
+
   return (
     <div className="flex min-h-screen flex-col bg-[#090a0f] text-zinc-100">
       <Navbar />
+
+      <TopicBar
+        basePath="/polls"
+        selectedCategory={selectedCategory}
+        selectedLang={selectedLang}
+      />
 
       <main className="flex-1 pb-20">
         {/* Header Hero Banner */}
@@ -92,12 +112,14 @@ export default async function PollsListingPage({ searchParams }: PollsPageProps)
               </div>
 
               <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl leading-tight">
-                Public Opinion Polls Archive
+                {selectedCategory !== "All"
+                  ? `${selectedCategory} Polls`
+                  : "Public Opinion Polls Archive"}
               </h1>
 
               <p className="text-base text-zinc-400 sm:text-lg leading-relaxed max-w-2xl mx-auto">
-                Evidence-backed civic surveys tracking community sentiment on emerging technologies,
-                economic policy, and pivotal global developments.
+                {activeTopicIntro ||
+                  "Evidence-backed civic surveys tracking community sentiment on emerging technologies, economic policy, and pivotal global developments."}
               </p>
             </div>
           </div>
@@ -154,7 +176,7 @@ export default async function PollsListingPage({ searchParams }: PollsPageProps)
               <div className="flex items-center gap-2">
                 <span className="text-zinc-400 font-medium">Status:</span>
                 <div className="inline-flex rounded-lg border border-white/10 bg-[#12141f] p-1">
-                  {(["All", "Open", "Closed"] as const).map((st) => {
+                  {statusOptions.map((st) => {
                     const isActive = selectedStatus === st;
                     return (
                       <Link

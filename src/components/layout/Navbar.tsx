@@ -17,8 +17,15 @@ import { toast } from "sonner";
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Polls", href: "/polls" },
-  { label: "Blogs", href: "/blogs" },
-  { label: "Contact Us", href: "/contact-us" },
+  { label: "Analysis", href: "/blogs" },
+  { label: "About", href: "/about-us" },
+  { label: "Contact", href: "/contact-us" },
+];
+
+const HEADER_LANGUAGES = [
+  { id: "en", label: "English" },
+  { id: "hi", label: "हिन्दी" },
+  { id: "pa", label: "ਪੰਜਾਬੀ" },
 ];
 
 export function Navbar() {
@@ -154,6 +161,26 @@ export function Navbar() {
 
         {/* Desktop Actions */}
         <div className="hidden md:flex items-center gap-3">
+          {/* Compact Language Quick Filter */}
+          <div
+            className="inline-flex items-center rounded-lg border border-white/10 bg-white/[0.03] p-0.5 text-[11px]"
+            aria-label="Language filter"
+          >
+            {HEADER_LANGUAGES.map((lang) => (
+              <Link
+                key={lang.id}
+                href={
+                  pathname.startsWith("/blogs")
+                    ? `/blogs?lang=${lang.id}`
+                    : `/polls?lang=${lang.id}`
+                }
+                className="rounded-md px-2 py-1 font-medium text-zinc-400 hover:bg-white/5 hover:text-white transition-colors"
+              >
+                {lang.label}
+              </Link>
+            ))}
+          </div>
+
           {isAuthLoaded && currentUser ? (
             /* Authenticated Account Control Dropdown */
             <div className="relative" ref={dropdownRef}>
@@ -266,6 +293,29 @@ export function Navbar() {
                 </Link>
               );
             })}
+
+            {/* Mobile Language Filter */}
+            <div className="pt-2 border-t border-white/10">
+              <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+                Language
+              </p>
+              <div className="flex flex-wrap gap-2 px-3">
+                {HEADER_LANGUAGES.map((lang) => (
+                  <Link
+                    key={lang.id}
+                    href={
+                      pathname.startsWith("/blogs")
+                        ? `/blogs?lang=${lang.id}`
+                        : `/polls?lang=${lang.id}`
+                    }
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="rounded-md border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-zinc-300 hover:bg-white/10 hover:text-white"
+                  >
+                    {lang.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
 
             {currentUser && (
               <div className="mt-4 border-t border-white/10 pt-4 flex flex-col gap-2.5">

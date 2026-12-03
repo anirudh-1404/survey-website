@@ -370,99 +370,124 @@ export function PollDetailInteractive({
 
             {/* Question / Options Heading */}
             <div>
-              <p className="text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-3">
-                {hasVoted ? "Your Ballot & Live Breakdown" : "Select Your Position"}
-              </p>
+              {(() => {
+                const liveTotalVotes = optionsState.reduce(
+                  (sum, o) => sum + (o.votes || 0),
+                  0
+                );
+                const hasAnyVotes = liveTotalVotes > 0;
+                const canShowBars = showResults && hasAnyVotes;
+                const isEarlyResults = canShowBars && liveTotalVotes < 50;
 
-              {/* Dynamic Answer Options */}
-              <div className="space-y-3">
-                {optionsState.map((opt, idx) => {
-                  const optKey = opt.id.replace(/^opt-/, "").toLowerCase();
-                  const isSelected =
-                    selectedOption === opt.id ||
-                    selectedOption === optKey ||
-                    userVote === optKey;
-                  const isBinary =
-                    optionsState.length === 2 &&
-                    (optKey === "yes" || optKey === "no" || optionsState[0]?.id?.includes("yes"));
-                  const isYes = optKey === "yes" || (isBinary && idx === 0);
-                  const theme = MULTI_OPTION_THEMES[idx % MULTI_OPTION_THEMES.length];
-                  const letterBadge = isBinary ? (isYes ? "Y" : "N") : String.fromCharCode(65 + idx);
+                return (
+                  <>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <p className="text-xs font-semibold text-zinc-300 uppercase tracking-wider">
+                        {hasVoted ? "Your Ballot & Live Breakdown" : "Select Your Position"}
+                      </p>
+                      {!hasAnyVotes ? (
+                        <span className="rounded-full border border-zinc-700 bg-zinc-800/70 px-2 py-0.5 text-[10px] font-medium text-zinc-300">
+                          Be the first to vote
+                        </span>
+                      ) : isEarlyResults ? (
+                        <span className="rounded-full border border-amber-500/30 bg-amber-950/30 px-2 py-0.5 text-[10px] font-medium text-amber-300">
+                          Early results
+                        </span>
+                      ) : null}
+                    </div>
 
-                  const borderBgClasses = isSelected
-                    ? isBinary
-                      ? isYes
-                        ? "border-rose-500 bg-rose-950/30 ring-1 ring-rose-500/50"
-                        : "border-zinc-300 bg-white/10 ring-1 ring-zinc-300/40"
-                      : `${theme.border} ${theme.bg} ring-1 ${theme.ring}`
-                    : "border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.05]";
+                    {/* Dynamic Answer Options */}
+                    <div className="space-y-3">
+                      {optionsState.map((opt, idx) => {
+                        const optKey = opt.id.replace(/^opt-/, "").toLowerCase();
+                        const isSelected =
+                          selectedOption === opt.id ||
+                          selectedOption === optKey ||
+                          userVote === optKey;
+                        const isBinary =
+                          optionsState.length === 2 &&
+                          (optKey === "yes" || optKey === "no" || optionsState[0]?.id?.includes("yes"));
+                        const isYes = optKey === "yes" || (isBinary && idx === 0);
+                        const theme = MULTI_OPTION_THEMES[idx % MULTI_OPTION_THEMES.length];
+                        const letterBadge = isBinary ? (isYes ? "Y" : "N") : String.fromCharCode(65 + idx);
 
-                  const badgeClasses = isSelected
-                    ? isBinary
-                      ? isYes
-                        ? "border-rose-500 bg-rose-600 text-white"
-                        : "border-zinc-300 bg-zinc-200 text-zinc-950"
-                      : theme.badgeBg
-                    : "border-zinc-600 text-zinc-400 group-hover:border-zinc-400";
+                        const borderBgClasses = isSelected
+                          ? isBinary
+                            ? isYes
+                              ? "border-rose-500 bg-rose-950/30 ring-1 ring-rose-500/50"
+                              : "border-zinc-300 bg-white/10 ring-1 ring-zinc-300/40"
+                            : `${theme.border} ${theme.bg} ring-1 ${theme.ring}`
+                          : "border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.05]";
 
-                  const barColor = isBinary
-                    ? isYes
-                      ? "bg-rose-600"
-                      : "bg-zinc-400"
-                    : theme.bar;
+                        const badgeClasses = isSelected
+                          ? isBinary
+                            ? isYes
+                              ? "border-rose-500 bg-rose-600 text-white"
+                              : "border-zinc-300 bg-zinc-200 text-zinc-950"
+                            : theme.badgeBg
+                          : "border-zinc-600 text-zinc-400 group-hover:border-zinc-400";
 
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      disabled={isSubmitting || hasVoted || isClosed}
-                      onClick={() => setSelectedOption(opt.id)}
-                      className={`group w-full rounded-lg border p-4 text-left transition-all ${
-                        hasVoted || isClosed ? "cursor-default" : "cursor-pointer"
-                      } focus-visible:ring-2 focus-visible:ring-rose-500 ${borderBgClasses}`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                          <span
-                            className={`flex h-5 w-5 items-center justify-center rounded-full border text-[11px] font-bold ${badgeClasses}`}
+                        const barColor = isBinary
+                          ? isYes
+                            ? "bg-rose-600"
+                            : "bg-zinc-400"
+                          : theme.bar;
+
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            disabled={isSubmitting || hasVoted || isClosed}
+                            onClick={() => setSelectedOption(opt.id)}
+                            className={`group w-full rounded-lg border p-4 text-left transition-all ${
+                              hasVoted || isClosed ? "cursor-default" : "cursor-pointer"
+                            } focus-visible:ring-2 focus-visible:ring-rose-500 ${borderBgClasses}`}
                           >
-                            {isSelected ? (
-                              <Check className="h-3 w-3 stroke-[3]" />
-                            ) : (
-                              letterBadge
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-3">
+                                <span
+                                  className={`flex h-5 w-5 items-center justify-center rounded-full border text-[11px] font-bold ${badgeClasses}`}
+                                >
+                                  {isSelected ? (
+                                    <Check className="h-3 w-3 stroke-[3]" />
+                                  ) : (
+                                    letterBadge
+                                  )}
+                                </span>
+                                <span className="text-sm font-semibold text-white">
+                                  {opt.label.split("—")[0].trim()}
+                                </span>
+                              </div>
+
+                              {canShowBars && (
+                                <span className="text-xs font-mono font-bold text-zinc-300">
+                                  {opt.percentage}%
+                                </span>
+                              )}
+                            </div>
+
+                            {/* Percentage progress bar (shown once voted or poll is closed, and when >0 votes) */}
+                            {canShowBars && (
+                              <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
+                                <div
+                                  className={`h-full rounded-full transition-all duration-700 ${barColor}`}
+                                  style={{ width: `${opt.percentage}%` }}
+                                />
+                              </div>
                             )}
-                          </span>
-                          <span className="text-sm font-semibold text-white">
-                            {opt.label.split("—")[0].trim()}
-                          </span>
-                        </div>
 
-                        {showResults && (
-                          <span className="text-xs font-mono font-bold text-zinc-300">
-                            {opt.percentage}%
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Percentage progress bar (shown once voted or poll is closed) */}
-                      {showResults && (
-                        <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
-                          <div
-                            className={`h-full rounded-full transition-all duration-700 ${barColor}`}
-                            style={{ width: `${opt.percentage}%` }}
-                          />
-                        </div>
-                      )}
-
-                      {opt.label.includes("—") && (
-                        <p className="mt-2 text-xs text-zinc-400 line-clamp-2">
-                          {opt.label.split("—").slice(1).join("—").trim()}
-                        </p>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
+                            {opt.label.includes("—") && (
+                              <p className="mt-2 text-xs text-zinc-400 line-clamp-2">
+                                {opt.label.split("—").slice(1).join("—").trim()}
+                              </p>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </>
+                );
+              })()}
             </div>
 
             {/* Vote Action Button */}
@@ -550,7 +575,7 @@ export function PollDetailInteractive({
               id="discussion-heading"
               className="text-lg font-bold tracking-tight text-white sm:text-xl"
             >
-              Live Citizen Chat & Public Discourse
+              Start the Discussion
             </h2>
           </div>
         </div>
