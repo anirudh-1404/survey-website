@@ -73,16 +73,27 @@ export async function GET(request: NextRequest) {
           views: p.views || 0,
           totalVotes: voteStats?.total || 0,
           voteResults: voteStats?.byOption || {},
-          options: (p.options || []).map((opt) => ({
-            key: opt.key,
-            label: opt.label,
-            votes: voteStats?.byOption?.[opt.key.toLowerCase()]?.count || 0,
-            percentage: voteStats?.byOption?.[opt.key.toLowerCase()]?.percentage || 0,
-          })),
+          options: (Array.isArray(p.options)
+            ? p.options
+            : p.options && typeof p.options === "object"
+            ? Object.entries(p.options as Record<string, { label?: string } | string>).map(([k, v]) => ({
+                key: k,
+                label: typeof v === "string" ? v : v?.label || k,
+              }))
+            : []
+          ).map((opt, idx) => {
+            const safeKey = (opt.key || `option_${idx + 1}`).toLowerCase();
+            return {
+              key: opt.key || safeKey,
+              label: opt.label || safeKey,
+              votes: voteStats?.byOption?.[safeKey]?.count || 0,
+              percentage: voteStats?.byOption?.[safeKey]?.percentage || 0,
+            };
+          }),
           publishedAt: p.publishedAt ? new Date(p.publishedAt).toISOString() : null,
           closesAt: p.closesAt ? new Date(p.closesAt).toISOString() : null,
-          createdAt: new Date(p.createdAt).toISOString(),
-          updatedAt: new Date(p.updatedAt).toISOString(),
+          createdAt: p.createdAt ? new Date(p.createdAt).toISOString() : new Date().toISOString(),
+          updatedAt: p.updatedAt ? new Date(p.updatedAt).toISOString() : new Date().toISOString(),
           createdBy: p.createdBy ? { name: (p.createdBy as { name?: string }).name } : null,
           imageUrl: p.imageUrl,
           imageAlt: p.imageAlt,

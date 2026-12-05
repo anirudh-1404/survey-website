@@ -72,9 +72,18 @@ export function mapPollToUI(
 
   const totalVotes = voteStats ? voteStats.total : 0;
 
+  const normalizedOptions = Array.isArray(p.options)
+    ? p.options
+    : p.options && typeof p.options === "object"
+    ? Object.entries(p.options as Record<string, { label?: string } | string>).map(([k, v]) => ({
+        key: k,
+        label: typeof v === "string" ? v : v?.label || k,
+      }))
+    : [];
+
   const rawOptions =
-    p.options && p.options.length > 0
-      ? p.options
+    normalizedOptions.length > 0
+      ? normalizedOptions
       : [
           { key: "yes", label: "Yes — In favor of the proposed measure" },
           { key: "no", label: "No — Opposed to the proposed measure" },
