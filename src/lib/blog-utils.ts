@@ -207,6 +207,11 @@ export function renderEditorialHtml(raw: string): string {
 
   const htmlWithBlocks = hasBlockHtml ? raw : formatBlockMarkdownToHtml(raw);
   const htmlWithInlineMarkdown = applyInlineMarkdownOutsideTags(htmlWithBlocks);
+  const sanitized = sanitizeRichTextHtml(htmlWithInlineMarkdown);
 
-  return sanitizeRichTextHtml(htmlWithInlineMarkdown);
+  // Wrap tables in a responsive horizontal-scroll container for mobile & desktop
+  return sanitized.replace(
+    /<table\b[^>]*>[\s\S]*?<\/table>/gi,
+    (tableHtml) => `<div class="table-scroll-wrapper">${tableHtml}</div>`
+  );
 }

@@ -44,3 +44,66 @@ body {
   outline: 2px solid var(--accent-red);
   outline-offset: 2px;
 }
+
+/* Responsive, bordered tables for editorial blogs and poll context */
+.table-scroll-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.5rem 0;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: #0d1018;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.table-scroll-wrapper table {
+  border-style: hidden;
+}
+
+.prose thead {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.prose th {
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  white-space: nowrap;
+}
+
+.prose td {
+  padding: 0.75rem 1rem;
+  color: #d4d4d8;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  vertical-align: top;
+}
+
+.prose tbody tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.025);
+}
+
+.prose tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+@media (max-width: 640px) {
+  .prose table {
+    font-size: 0.8125rem;
+  }
+
+  .prose th,
+  .prose td {
+    padding: 0.625rem 0.75rem;
+  }
+}
