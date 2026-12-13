@@ -21,11 +21,11 @@ export function FeaturedPoll({ polls }: FeaturedPollProps) {
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-rose-500" />
               <h2 className="text-xs font-bold tracking-widest text-zinc-300 uppercase">
-                Featured Editorial Polls
+                Polls
               </h2>
             </div>
             <h3 className="mt-1.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Latest Public Inquiries
+              Featured Polls
             </h3>
           </div>
 
