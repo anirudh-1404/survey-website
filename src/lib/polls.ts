@@ -152,6 +152,7 @@ export async function getPublishedPolls(options?: {
   category?: string;
   limit?: number;
   lang?: string;
+  sort?: "featured" | "latest";
 }): Promise<Poll[]> {
   await connectToDatabase();
 
@@ -174,9 +175,13 @@ export async function getPublishedPolls(options?: {
   }
 
   const limit = Math.min(options?.limit || 50, 100);
+  const sortOrder: Record<string, 1 | -1> =
+    options?.sort === "latest"
+      ? { publishedAt: -1, createdAt: -1 }
+      : { featured: -1, publishedAt: -1, createdAt: -1 };
 
   const docs = await PollModel.find(filter)
-    .sort({ featured: -1, publishedAt: -1, createdAt: -1 })
+    .sort(sortOrder)
     .limit(limit)
     .lean();
 

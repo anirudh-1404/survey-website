@@ -5,9 +5,10 @@ import { HowItWorks } from "@/components/home/HowItWorks";
 import { FeaturedPoll } from "@/components/polls/FeaturedPoll";
 import { LatestPollsSection } from "@/components/polls/LatestPollsSection";
 import { MostVotedPollsSection } from "@/components/home/MostVotedPollsSection";
+import { FeaturedBlogsSection } from "@/components/home/FeaturedBlogsSection";
 import { AboutPulse } from "@/components/home/AboutPulse";
 import { RecentBlogsSection } from "@/components/home/RecentBlogsSection";
-import { getPublishedPolls, getFeaturedPoll } from "@/lib/polls";
+import { getPublishedPolls } from "@/lib/polls";
 import { getPublishedBlogs } from "@/lib/blogs";
 import { BlogPost } from "@/types/blog";
 import { Poll } from "@/types/poll";
@@ -52,32 +53,26 @@ export const instant = false;
 
 export default async function HomePage() {
   await connection();
-  let featuredPoll: Poll | null = null;
+  let featuredPolls: Poll[] = [];
   let latestPolls: Poll[] = [];
+  let featuredBlogs: BlogPost[] = [];
   let recentBlogs: BlogPost[] = [];
 
   try {
-    const [dbFeatured, dbPublished, blogsRes] = await Promise.all([
-      getFeaturedPoll(),
-      getPublishedPolls({ limit: 12 }),
-      getPublishedBlogs({ limit: 6 }),
+    const [dbPublished, blogsRes] = await Promise.all([
+      getPublishedPolls({ limit: 16, sort: "latest" }),
+      getPublishedBlogs({ limit: 10 }),
     ]);
 
-    if (dbFeatured) {
-      featuredPoll = dbFeatured;
-    }
-
     if (dbPublished && dbPublished.length > 0) {
-      // Exclude featured poll from the general latest grid to prevent redundancy
-      const currentFeaturedId = featuredPoll?.id;
-      const filtered = currentFeaturedId
-        ? dbPublished.filter((p) => p.id !== currentFeaturedId)
-        : dbPublished;
-      latestPolls = filtered.length > 0 ? filtered : dbPublished;
+      featuredPolls = dbPublished.slice(0, 4);
+      const remaining = dbPublished.slice(4);
+      latestPolls = remaining.length > 0 ? remaining : dbPublished;
     }
 
     if (blogsRes && blogsRes.blogs) {
-      recentBlogs = blogsRes.blogs;
+      featuredBlogs = blogsRes.blogs.slice(0, 4);
+      recentBlogs = blogsRes.blogs.slice(4, 10);
     }
   } catch {
     // Graceful fallback if database connection is temporarily degraded
@@ -113,8 +108,11 @@ export default async function HomePage() {
         {/* 2. Hero Section */}
         <Hero />
 
-        {/* 3. Featured Poll Section (Database-Backed) */}
-        {featuredPoll && <FeaturedPoll poll={featuredPoll} />}
+        {/* 3. Featured Polls Section (4 Latest Polls, no results on homepage) */}
+        {featuredPolls.length > 0 && <FeaturedPoll polls={featuredPolls} />}
+
+        {/* 3.5 Featured Blogs Section (4 Latest Blogs) */}
+        {featuredBlogs.length > 0 && <FeaturedBlogsSection blogs={featuredBlogs} />}
 
         {/* 4. Latest Polls Section (Database-Backed) */}
         <LatestPollsSection polls={latestPolls} />
