@@ -221,7 +221,7 @@ export default async function BlogPostDetailPage({ params }: BlogPageProps) {
 
         {/* 2-Column Editorial Layout: Main Article + Sticky ToC & Share Sidebar */}
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             {/* Main Article Column */}
             <article className="lg:col-span-8 space-y-8 min-w-0">
           {/* Metadata & Author Byline */}
@@ -337,7 +337,7 @@ export default async function BlogPostDetailPage({ params }: BlogPageProps) {
             </article>
 
             {/* Right Sticky Sidebar: Table of Contents + Share Icons */}
-            <aside className="lg:col-span-4">
+            <aside className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
               <BlogSidebarToc
                 headings={tocHeadings}
                 title={blog.title}
