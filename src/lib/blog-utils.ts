@@ -215,3 +215,75 @@ export function renderEditorialHtml(raw: string): string {
     (tableHtml) => `<div class="table-scroll-wrapper">${tableHtml}</div>`
   );
 }
+
+export interface TocHeading {
+  id: string;
+  text: string;
+  level: 2 | 3;
+}
+
+/**
+ * Inject unique anchor IDs into <h2> and <h3> tags and extract a Table of Contents list.
+ */
+export function extractHeadingsAndInjectIds(html: string): {
+  htmlWithIds: string;
+  headings: TocHeading[];
+} {
+  if (!html) return { htmlWithIds: "", headings: [] };
+
+  const headings: TocHeading[] = [];
+  const usedIds = new Map<string, number>();
+  let index = 0;
+
+  const htmlWithIds = html.replace(
+    /<(h[23])([^>]*)>([\s\S]*?)<\/\1>/gi,
+    (_full, tag: string, attrs: string, innerHtml: string) => {
+      index += 1;
+      const level = tag.toLowerCase() === "h2" ? 2 : 3;
+      const plainText = innerHtml
+        .replace(/<[^>]+>/g, " ")
+        .replace(/&amp;/g, "&")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      if (!plainText) {
+        return `<${tag}${attrs}>${innerHtml}</${tag}>`;
+      }
+
+      const existingIdMatch = attrs.match(/\bid=["']([^"']+)["']/i);
+      let baseId =
+        existingIdMatch?.[1] ||
+        plainText
+          .toLowerCase()
+          .replace(/[^\w\s-]/g, "")
+          .trim()
+          .replace(/\s+/g, "-")
+          .slice(0, 60);
+
+      if (!baseId) {
+        baseId = `section-${index}`;
+      }
+
+      const count = usedIds.get(baseId) || 0;
+      usedIds.set(baseId, count + 1);
+      const uniqueId = count === 0 ? baseId : `${baseId}-${count + 1}`;
+
+      const cleanAttrs = attrs
+        .replace(/\s*id=["'][^"']*["']/gi, "")
+        .replace(/\s*class=["']([^"']*)["']/i, (_m, cls) => ` class="${cls} scroll-mt-24"`);
+      const hasClass = /\bclass=/i.test(cleanAttrs);
+      const finalAttrs = hasClass
+        ? `${cleanAttrs} id="${uniqueId}"`
+        : `${cleanAttrs} id="${uniqueId}" class="scroll-mt-24"`;
+
+      headings.push({ id: uniqueId, text: plainText, level });
+      return `<${tag}${finalAttrs}>${innerHtml}</${tag}>`;
+    }
+  );
+
+  return { htmlWithIds, headings };
+}

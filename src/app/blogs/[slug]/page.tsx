@@ -5,6 +5,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BlogViewTracker } from "@/components/blogs/BlogViewTracker";
 import { getPublishedBlogBySlug, getPublishedBlogs, renderEditorialHtml } from "@/lib/blogs";
+import { extractHeadingsAndInjectIds } from "@/lib/blog-utils";
+import { BlogSidebarToc } from "@/components/blogs/BlogSidebarToc";
 import { getPublishedPolls } from "@/lib/polls";
 import {
   Calendar,
@@ -94,7 +96,9 @@ export default async function BlogPostDetailPage({ params }: BlogPageProps) {
     notFound();
   }
 
-  const sanitizedContent = renderEditorialHtml(blog.content);
+  const rawSanitizedContent = renderEditorialHtml(blog.content);
+  const { htmlWithIds: sanitizedContent, headings: tocHeadings } =
+    extractHeadingsAndInjectIds(rawSanitizedContent);
 
   // Fetch 3 related published articles from the same category + 3 active polls
   const [relatedResponse, relatedPolls] = await Promise.all([
@@ -193,7 +197,7 @@ export default async function BlogPostDetailPage({ params }: BlogPageProps) {
           aria-label="Breadcrumb"
           className="border-b border-white/10 bg-[#0c0e15] py-3.5"
         >
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 flex flex-wrap items-center gap-1.5 text-xs text-zinc-400">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-wrap items-center gap-1.5 text-xs text-zinc-400">
             <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
@@ -215,8 +219,11 @@ export default async function BlogPostDetailPage({ params }: BlogPageProps) {
           </div>
         </nav>
 
-        {/* Article Header & Main Column */}
-        <article className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 space-y-8">
+        {/* 2-Column Editorial Layout: Main Article + Sticky ToC & Share Sidebar */}
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
+            {/* Main Article Column */}
+            <article className="lg:col-span-8 space-y-8 min-w-0">
           {/* Metadata & Author Byline */}
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <span className="rounded bg-rose-950/60 px-3 py-1 font-bold tracking-wider text-rose-300 uppercase border border-rose-900/40">
@@ -296,6 +303,14 @@ export default async function BlogPostDetailPage({ params }: BlogPageProps) {
             </figure>
           )}
 
+          {/* Mobile Table of Contents */}
+          <BlogSidebarToc
+            headings={tocHeadings}
+            title={blog.title}
+            url={articleUrl}
+            mode="mobile"
+          />
+
           {/* Sanitized Rich-Text Body */}
           <div
             className="prose prose-invert max-w-none text-zinc-200 text-base sm:text-lg leading-relaxed space-y-6 pt-4 [&>h2]:text-2xl sm:[&>h2]:text-3xl [&>h2]:font-bold [&>h2]:text-white [&>h2]:mt-10 [&>h2]:mb-4 [&>h3]:text-xl sm:[&>h3]:text-2xl [&>h3]:font-bold [&>h3]:text-zinc-100 [&>h3]:mt-8 [&>h3]:mb-3 [&>p]:leading-relaxed [&>p]:text-zinc-300 [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:space-y-2 [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:space-y-2 [&>blockquote]:border-l-4 [&>blockquote]:border-rose-500 [&>blockquote]:pl-5 [&>blockquote]:py-1 [&>blockquote]:italic [&>blockquote]:text-zinc-300 [&>blockquote]:bg-white/[0.02] [&>blockquote]:rounded-r-lg [&>a]:text-rose-400 hover:[&>a]:underline [&>figure]:my-8 [&>figure>img]:rounded-xl [&>figure>img]:border [&>figure>img]:border-white/10 [&>figure>figcaption]:text-center [&>figure>figcaption]:text-xs [&>figure>figcaption]:text-zinc-500 [&>figure>figcaption]:mt-2"
@@ -319,7 +334,19 @@ export default async function BlogPostDetailPage({ params }: BlogPageProps) {
               ))}
             </div>
           )}
-        </article>
+            </article>
+
+            {/* Right Sticky Sidebar: Table of Contents + Share Icons */}
+            <aside className="lg:col-span-4">
+              <BlogSidebarToc
+                headings={tocHeadings}
+                title={blog.title}
+                url={articleUrl}
+                mode="desktop"
+              />
+            </aside>
+          </div>
+        </div>
 
         {/* Related Articles Section */}
         {relatedArticles.length > 0 && (
