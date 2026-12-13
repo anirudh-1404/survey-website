@@ -1,33 +1,40 @@
 import Link from "next/link";
-import { Flame } from "lucide-react";
+import { Layers } from "lucide-react";
 
-const TRENDING_TOPICS = [
-  { label: "#Politics", href: "/polls?category=Politics+%26+Governance" },
-  { label: "#TechnologyAI", href: "/polls?category=Technology+%26+AI" },
-  { label: "#Sports", href: "/polls?category=Sports+%26+Games" },
-  { label: "#Business", href: "/polls?category=Business+%26+Startups" },
-  { label: "#HealthPolicy", href: "/polls?category=Health+%26+Science" },
-  { label: "#Culture", href: "/polls?category=Society+%26+Culture" },
-];
+interface CategoryCount {
+  category: string;
+  count: number;
+}
 
-export function TrendingTopicsBar() {
+interface TrendingTopicsBarProps {
+  categories: CategoryCount[];
+}
+
+export function TrendingTopicsBar({ categories }: TrendingTopicsBarProps) {
+  if (!categories || categories.length === 0) {
+    return null;
+  }
+
   return (
     <div className="border-b border-white/10 bg-[#0c0e15]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-4 overflow-x-auto py-3 text-xs no-scrollbar">
           <div className="flex items-center gap-1.5 font-semibold text-rose-400 shrink-0">
-            <Flame className="h-3.5 w-3.5 fill-rose-500 text-rose-500" />
-            <span>Trending Topics:</span>
+            <Layers className="h-3.5 w-3.5 text-rose-500" />
+            <span>Active Topics:</span>
           </div>
 
           <div className="flex items-center divide-x divide-white/10">
-            {TRENDING_TOPICS.map((topic) => (
+            {categories.map((item) => (
               <Link
-                key={topic.label}
-                href={topic.href}
-                className="px-3.5 text-zinc-300 hover:text-white transition-colors shrink-0 font-medium"
+                key={item.category}
+                href={`/polls?category=${encodeURIComponent(item.category)}`}
+                className="px-3.5 text-zinc-300 hover:text-white transition-colors shrink-0 font-medium inline-flex items-center gap-1.5"
               >
-                {topic.label}
+                <span>{item.category}</span>
+                <span className="rounded bg-white/5 px-1.5 py-0.5 text-[10px] font-mono text-zinc-400">
+                  {item.count}
+                </span>
               </Link>
             ))}
           </div>

@@ -194,6 +194,24 @@ export async function getPublishedPolls(options?: {
 }
 
 /**
+ * Retrieve top active poll categories with live published counts for the homepage bar.
+ */
+export async function getTopPollCategories(
+  limit = 6
+): Promise<{ category: string; count: number }[]> {
+  await connectToDatabase();
+
+  const rows = await PollModel.aggregate<{ _id: string; count: number }>([
+    { $match: { status: { $in: ["published", "closed"] }, category: { $exists: true, $ne: "" } } },
+    { $group: { _id: "$category", count: { $sum: 1 } } },
+    { $sort: { count: -1 } },
+    { $limit: limit },
+  ]);
+
+  return rows.map((r) => ({ category: r._id, count: r.count }));
+}
+
+/**
  * Retrieve the primary featured poll for the homepage with live vote results.
  */
 export async function getFeaturedPoll(): Promise<Poll | null> {

@@ -10,7 +10,7 @@ import { MostVotedPollsSection } from "@/components/home/MostVotedPollsSection";
 import { FeaturedBlogsSection } from "@/components/home/FeaturedBlogsSection";
 import { AboutPulse } from "@/components/home/AboutPulse";
 import { RecentBlogsSection } from "@/components/home/RecentBlogsSection";
-import { getPublishedPolls } from "@/lib/polls";
+import { getPublishedPolls, getTopPollCategories } from "@/lib/polls";
 import { getPublishedBlogs } from "@/lib/blogs";
 import { BlogPost } from "@/types/blog";
 import { Poll } from "@/types/poll";
@@ -59,11 +59,13 @@ export default async function HomePage() {
   let latestPolls: Poll[] = [];
   let featuredBlogs: BlogPost[] = [];
   let recentBlogs: BlogPost[] = [];
+  let topCategories: { category: string; count: number }[] = [];
 
   try {
-    const [dbPublished, blogsRes] = await Promise.all([
+    const [dbPublished, blogsRes, dbCategories] = await Promise.all([
       getPublishedPolls({ limit: 16, sort: "latest" }),
       getPublishedBlogs({ limit: 10 }),
+      getTopPollCategories(6),
     ]);
 
     if (dbPublished && dbPublished.length > 0) {
@@ -75,6 +77,10 @@ export default async function HomePage() {
     if (blogsRes && blogsRes.blogs) {
       featuredBlogs = blogsRes.blogs.slice(0, 4);
       recentBlogs = blogsRes.blogs.slice(4, 10);
+    }
+
+    if (dbCategories && dbCategories.length > 0) {
+      topCategories = dbCategories;
     }
   } catch {
     // Graceful fallback if database connection is temporarily degraded
@@ -110,8 +116,8 @@ export default async function HomePage() {
         {/* 2. Split Hero Section */}
         <Hero />
 
-        {/* 2.5 Trending Topics Strip */}
-        <TrendingTopicsBar />
+        {/* 2.5 Active Topics Strip (Real DB Categories & Counts) */}
+        <TrendingTopicsBar categories={topCategories} />
 
         {/* 3. Featured Polls Section (4 Latest Polls, no results on homepage) */}
         {featuredPolls.length > 0 && <FeaturedPoll polls={featuredPolls} />}
