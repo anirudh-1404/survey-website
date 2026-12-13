@@ -74,15 +74,22 @@ export default async function BlogsIndexPage({ searchParams }: BlogsPageProps) {
   const selectedCategory = categoryParam || "All";
   const selectedLang = (langParam?.toLowerCase() || "all") as SupportedLanguage;
 
-  const { blogs, totalCount, totalPages } = await getPublishedBlogs({
+  const limit = page === 1 ? 10 : 9;
+  const skip = page === 1 ? 0 : 10 + (page - 2) * 9;
+
+  const { blogs, totalCount } = await getPublishedBlogs({
     page,
-    limit: 9,
+    limit,
+    skip,
     category: selectedCategory !== "All" ? selectedCategory : undefined,
     lang: selectedLang !== "all" ? selectedLang : undefined,
   });
 
-  const featuredBlog = blogs[0];
-  const remainingBlogs = blogs.slice(1);
+  const totalPages =
+    totalCount <= 10 ? 1 : 1 + Math.ceil((totalCount - 10) / 9);
+
+  const featuredBlog = page === 1 ? blogs[0] : undefined;
+  const remainingBlogs = page === 1 ? blogs.slice(1) : blogs;
 
   return (
     <div className="flex min-h-screen flex-col bg-[#090a0f] text-zinc-100">

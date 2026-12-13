@@ -70,6 +70,7 @@ export function mapBlogToUI(
 export async function getPublishedBlogs(options?: {
   page?: number;
   limit?: number;
+  skip?: number;
   category?: string;
   lang?: string;
 }): Promise<BlogListResponse> {
@@ -77,7 +78,10 @@ export async function getPublishedBlogs(options?: {
 
   const page = Math.max(1, options?.page || 1);
   const limit = Math.min(Math.max(1, options?.limit || 12), 50);
-  const skip = (page - 1) * limit;
+  const skip =
+    typeof options?.skip === "number"
+      ? Math.max(0, options.skip)
+      : (page - 1) * limit;
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const query: Record<string, any> = {
