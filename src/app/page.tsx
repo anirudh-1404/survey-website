@@ -1,8 +1,10 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/home/Hero";
+import { TrendingTopicsBar } from "@/components/home/TrendingTopicsBar";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { FeaturedPoll } from "@/components/polls/FeaturedPoll";
+import { LatestOpinionsSection } from "@/components/home/LatestOpinionsSection";
 import { LatestPollsSection } from "@/components/polls/LatestPollsSection";
 import { MostVotedPollsSection } from "@/components/home/MostVotedPollsSection";
 import { FeaturedBlogsSection } from "@/components/home/FeaturedBlogsSection";
@@ -105,16 +107,22 @@ export default async function HomePage() {
       <AdBanner placement="banner_top" />
 
       <main className="flex-1">
-        {/* 2. Hero Section */}
+        {/* 2. Split Hero Section */}
         <Hero />
+
+        {/* 2.5 Trending Topics Strip */}
+        <TrendingTopicsBar />
 
         {/* 3. Featured Polls Section (4 Latest Polls, no results on homepage) */}
         {featuredPolls.length > 0 && <FeaturedPoll polls={featuredPolls} />}
 
-        {/* 3.5 Featured Blogs Section (4 Latest Blogs) */}
+        {/* 3.25 Latest Polls Compact Row (Next 4 Polls) */}
+        {latestPolls.length > 0 && <LatestOpinionsSection polls={latestPolls} />}
+
+        {/* 3.5 Featured Analysis Section (Asymmetric 4 Latest Blogs) */}
         {featuredBlogs.length > 0 && <FeaturedBlogsSection blogs={featuredBlogs} />}
 
-        {/* 4. Latest Polls Section (Database-Backed) */}
+        {/* 4. Filterable Polls Archive Section (Database-Backed) */}
         <LatestPollsSection polls={latestPolls} />
 
         {/* 4.5 Most Voted Polls Section */}

@@ -147,13 +147,16 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`transition-colors ${
+                className={`relative py-5 transition-colors ${
                   active
                     ? "font-semibold text-white"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
                 {link.label}
+                {active && (
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.6)]" />
+                )}
               </Link>
             );
           })}

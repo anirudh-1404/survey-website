@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BlogPost } from "@/types/blog";
-import { BookOpen, Clock, Calendar, ArrowRight, Image as ImageIcon, Sparkles } from "lucide-react";
+import { Clock, Calendar, ArrowRight, Image as ImageIcon } from "lucide-react";
 
 interface FeaturedBlogsSectionProps {
   blogs: BlogPost[];
@@ -11,44 +11,102 @@ export function FeaturedBlogsSection({ blogs }: FeaturedBlogsSectionProps) {
     return null;
   }
 
+  const leadBlog = blogs[0];
+  const sideBlogs = blogs.slice(1, 4);
+
   return (
-    <section className="border-b border-white/10 py-12 lg:py-16 bg-[#0b0d14]">
+    <section className="py-10 lg:py-14 bg-[#090a0f]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-rose-500" />
-              <h2 className="text-xs font-bold tracking-widest text-zinc-300 uppercase">
-                Analysis
-              </h2>
-            </div>
-            <h3 className="mt-1.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        <div className="mb-6 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span className="h-6 w-1 rounded-full bg-rose-500" />
+            <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
               Featured Analysis
-            </h3>
+            </h2>
           </div>
 
           <Link
             href="/blogs"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-400 hover:text-rose-300 transition-colors shrink-0 group"
           >
-            <span>Browse All Analysis</span>
+            <span>View All</span>
             <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
 
-        {/* 4-Card Featured Blogs Grid */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {blogs.slice(0, 4).map((blog) => (
-            <article
-              key={blog.id}
-              className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#10121a] overflow-hidden transition-all duration-200 hover:border-white/20 hover:bg-[#131522] hover:shadow-lg"
-            >
-              <div>
+        {/* Asymmetric Editorial Grid: 1 Lead Card + 3 Stacked Compact Cards */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
+          {/* Lead Card (Left 7 cols) */}
+          {leadBlog && (
+            <article className="lg:col-span-7 group rounded-xl border border-white/10 bg-[#10121a] overflow-hidden transition-all hover:border-white/25 hover:bg-[#141724]">
+              <div className="grid grid-cols-1 sm:grid-cols-12 h-full">
                 <Link
-                  href={`/blogs/${blog.slug}`}
-                  className="relative aspect-[16/9] w-full overflow-hidden bg-[#090a0f] border-b border-white/10 block"
+                  href={`/blogs/${leadBlog.slug}`}
+                  className="sm:col-span-6 relative aspect-[16/10] sm:aspect-auto min-h-[220px] bg-[#07080c] overflow-hidden block"
                 >
+                  {leadBlog.imageUrl ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={leadBlog.imageUrl}
+                      alt={leadBlog.imageAlt || leadBlog.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-white/[0.02] text-zinc-600">
+                      <ImageIcon className="h-10 w-10 opacity-40" />
+                    </div>
+                  )}
+                </Link>
+
+                <div className="sm:col-span-6 p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                  <div className="space-y-3">
+                    <span className="inline-block rounded bg-rose-600 px-2.5 py-0.5 text-[10px] font-bold text-white">
+                      {leadBlog.category}
+                    </span>
+
+                    <h3 className="text-lg sm:text-xl font-extrabold tracking-tight text-white group-hover:text-rose-200 leading-snug">
+                      <Link href={`/blogs/${leadBlog.slug}`} className="hover:underline">
+                        {leadBlog.title}
+                      </Link>
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-3">
+                      {leadBlog.excerpt}
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-white/5 flex items-center gap-3 text-[11px] text-zinc-400">
+                    <span className="inline-flex items-center gap-1">
+                      <Calendar className="h-3 w-3 text-zinc-500" />
+                      {leadBlog.publishedAt
+                        ? new Date(leadBlog.publishedAt).toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                          })
+                        : "Recent"}
+                    </span>
+                    <span>•</span>
+                    <span className="inline-flex items-center gap-1">
+                      <Clock className="h-3 w-3 text-zinc-500" />
+                      {leadBlog.readingTimeMinutes || 4} min read
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          )}
+
+          {/* Stacked Side Cards (Right 5 cols) */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+            {sideBlogs.map((blog) => (
+              <Link
+                key={blog.id}
+                href={`/blogs/${blog.slug}`}
+                className="group flex flex-1 items-stretch gap-3.5 rounded-xl border border-white/10 bg-[#10121a] p-2.5 transition-all hover:border-white/25 hover:bg-[#141724]"
+              >
+                <div className="relative w-28 sm:w-32 shrink-0 overflow-hidden rounded-lg bg-[#07080c]">
                   {blog.imageUrl ? (
                     /* eslint-disable-next-line @next/next/no-img-element */
                     <img
@@ -59,62 +117,39 @@ export function FeaturedBlogsSection({ blogs }: FeaturedBlogsSectionProps) {
                     />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center bg-white/[0.02] text-zinc-600">
-                      <ImageIcon className="h-8 w-8 opacity-40" />
+                      <ImageIcon className="h-6 w-6 opacity-40" />
                     </div>
                   )}
-                  <div className="absolute top-2.5 left-2.5">
-                    <span className="rounded bg-black/75 backdrop-blur-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-300 border border-white/10">
+                </div>
+
+                <div className="flex flex-1 flex-col justify-between py-0.5 min-w-0">
+                  <div className="space-y-1.5">
+                    <span className="inline-block rounded bg-rose-600/90 px-2 py-0.5 text-[10px] font-bold text-white">
                       {blog.category}
                     </span>
+                    <h3 className="text-xs sm:text-sm font-bold text-white group-hover:text-rose-200 leading-snug line-clamp-2">
+                      {blog.title}
+                    </h3>
                   </div>
-                </Link>
 
-                <div className="p-5 space-y-2.5">
-                  <div className="flex items-center gap-2 text-[11px] text-zinc-400">
-                    <Clock className="h-3 w-3 text-zinc-500" />
-                    <span>{blog.readingTimeMinutes || 3} min read</span>
-                    <span>•</span>
-                    <span className="inline-flex items-center gap-1">
-                      <Calendar className="h-3 w-3 text-zinc-500" />
+                  <div className="mt-1.5 flex items-center gap-1.5 text-[10px] text-zinc-400">
+                    <Calendar className="h-3 w-3 text-zinc-500" />
+                    <span>
                       {blog.publishedAt
                         ? new Date(blog.publishedAt).toLocaleDateString("en-US", {
                             month: "short",
                             day: "numeric",
+                            year: "numeric",
                           })
                         : "Recent"}
                     </span>
                   </div>
-
-                  <h4 className="text-base font-bold tracking-tight text-white group-hover:text-rose-100 leading-snug line-clamp-2">
-                    <Link href={`/blogs/${blog.slug}`} className="hover:underline">
-                      {blog.title}
-                    </Link>
-                  </h4>
-
-                  <p className="text-xs text-zinc-400 leading-relaxed line-clamp-2">
-                    {blog.excerpt}
-                  </p>
                 </div>
-              </div>
-
-              <div className="px-5 pb-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs">
-                <span className="inline-flex items-center gap-1 text-[11px] text-zinc-500">
-                  <BookOpen className="h-3 w-3" />
-                  <span>SayNow</span>
-                </span>
-                <Link
-                  href={`/blogs/${blog.slug}`}
-                  className="inline-flex items-center gap-1 font-semibold text-rose-400 hover:text-rose-300 transition-colors"
-                >
-                  <span>Read</span>
-                  <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </div>
-            </article>
-          ))}
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>
   );
 }
-

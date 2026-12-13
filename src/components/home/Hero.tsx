@@ -3,48 +3,69 @@ import { ArrowRight } from "lucide-react";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-white/10 pt-20 pb-20 lg:pt-28 lg:pb-28">
-      {/* Editorial backdrop accents (restrained, no garish glows) */}
+    <section className="relative overflow-hidden border-b border-white/10 bg-[#090a0f]">
+      {/* Subtle warm radial glow behind left text */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-40"
+        className="pointer-events-none absolute inset-0 opacity-60"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 50% 10%, rgba(225, 29, 72, 0.08), transparent 45%), radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.02), transparent 40%)",
+            "radial-gradient(circle at 18% 35%, rgba(225, 29, 72, 0.14), transparent 48%)",
         }}
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-4xl text-center">
-          {/* Primary headline */}
-          <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl leading-[1.1]">
-            Vote on trending polls. Read in-depth blogs.{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-zinc-400">
-              Debate in live chat.
-            </span>
-          </h1>
+      <div className="relative mx-auto max-w-7xl">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+          {/* Left Content */}
+          <div className="px-4 py-14 sm:px-6 sm:py-16 lg:col-span-6 lg:py-20 lg:pl-8 lg:pr-6 z-10">
+            <div className="inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[0.18em] text-rose-400 uppercase mb-4">
+              <span className="h-[2px] w-6 bg-rose-500 rounded-full" />
+              <span>India&apos;s Public Opinion Platform</span>
+            </div>
 
-          {/* Supporting description */}
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg sm:leading-8">
-            Cast your vote on critical news-driven polls, explore investigative
-            editorial analyses, and join real-time live chats to debate the issues
-            shaping our world.
-          </p>
+            <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[52px] leading-[1.08]">
+              News, Analysis &amp;{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-100 to-zinc-300">
+                Real Public Opinion
+              </span>
+            </h1>
 
-          {/* Call to actions */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/polls"
-              className="inline-flex items-center gap-2 rounded-md bg-rose-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-rose-500 hover:shadow-rose-900/20 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-zinc-300 sm:text-base">
+              Vote on trending polls, read in-depth analysis, and join live
+              discussions on the issues that matter to India.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <Link
+                href="/polls"
+                className="inline-flex items-center gap-2 rounded-lg bg-rose-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-rose-900/30 transition-all hover:bg-rose-500 focus-visible:ring-2 focus-visible:ring-rose-500"
+              >
+                <span>Explore Polls</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/blogs"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-zinc-200 transition-all hover:bg-white/10 hover:text-white"
+              >
+                <span>Read Analysis</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Diagonal Visual */}
+          <div className="relative h-64 sm:h-80 lg:col-span-6 lg:h-[420px] w-full overflow-hidden">
+            <div
+              className="relative h-full w-full lg:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]"
             >
-              Explore Polls
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/blogs"
-              className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-zinc-200 backdrop-blur-sm transition-all hover:bg-white/10 hover:text-white hover:border-white/25 focus-visible:ring-2 focus-visible:ring-rose-500"
-            >
-              Editorial Analyses
-            </Link>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/hero-india-gate.jpg"
+                alt="India Gate at sunset in New Delhi"
+                className="h-full w-full object-cover object-center"
+              />
+              {/* Rose/crimson sunset & dark edge blend */}
+              <div className="absolute inset-0 bg-gradient-to-r from-[#090a0f] via-rose-950/25 to-transparent lg:w-1/3" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#090a0f] via-transparent to-rose-950/20" />
+            </div>
           </div>
         </div>
       </div>
