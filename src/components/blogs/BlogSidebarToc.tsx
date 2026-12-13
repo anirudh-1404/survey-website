@@ -121,22 +121,30 @@ export function BlogSidebarToc({
           <ChevronDown className="h-4 w-4 text-zinc-400" />
         </summary>
         <nav aria-label="Table of contents" className="mt-3 pt-3 border-t border-white/10 space-y-1.5">
-          {headings.map((h) => (
-            <button
-              key={h.id}
-              type="button"
-              onClick={() => scrollToHeading(h.id)}
-              className={`block w-full text-left text-xs leading-snug py-1 transition-colors cursor-pointer ${
-                h.level === 3 ? "pl-4" : ""
-              } ${
-                activeId === h.id
-                  ? "text-rose-400 font-semibold"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              {h.text}
-            </button>
-          ))}
+          {headings.map((h) => {
+            const isActive = activeId === h.id;
+            return (
+              <button
+                key={h.id}
+                type="button"
+                onClick={() => scrollToHeading(h.id)}
+                className={`flex items-start gap-2 w-full text-left text-xs leading-snug py-1 transition-colors cursor-pointer ${
+                  h.level === 3 ? "pl-4" : ""
+                } ${
+                  isActive
+                    ? "text-rose-400 font-semibold"
+                    : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                <span
+                  className={`mt-1.5 shrink-0 rounded-full ${
+                    h.level === 3 ? "h-1 w-1" : "h-1.5 w-1.5"
+                  } ${isActive ? "bg-rose-400" : "bg-zinc-500"}`}
+                />
+                <span>{h.text}</span>
+              </button>
+            );
+          })}
         </nav>
       </details>
     );
@@ -162,7 +170,7 @@ export function BlogSidebarToc({
                   key={h.id}
                   type="button"
                   onClick={() => scrollToHeading(h.id)}
-                  className={`block w-full text-left text-xs leading-relaxed py-1.5 border-l-2 transition-all cursor-pointer ${
+                  className={`flex items-start gap-2.5 w-full text-left text-xs leading-relaxed py-1.5 pr-2 border-l-2 transition-all cursor-pointer ${
                     h.level === 3 ? "pl-5" : "pl-3"
                   } ${
                     isActive
@@ -170,7 +178,12 @@ export function BlogSidebarToc({
                       : "border-transparent text-zinc-400 hover:text-zinc-200 hover:border-white/20"
                   }`}
                 >
-                  {h.text}
+                  <span
+                    className={`mt-[7px] shrink-0 rounded-full transition-colors ${
+                      h.level === 3 ? "h-1 w-1" : "h-1.5 w-1.5"
+                    } ${isActive ? "bg-rose-400" : "bg-zinc-500"}`}
+                  />
+                  <span>{h.text}</span>
                 </button>
               );
             })}
@@ -226,3 +239,4 @@ export function BlogSidebarToc({
     </div>
   );
 }
+
