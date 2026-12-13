@@ -105,7 +105,7 @@ export default async function PollsListingPage({ searchParams }: PollsPageProps)
         {/* Header Hero Banner */}
         <header className="border-b border-white/10 bg-[#0a0c13] py-12 lg:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-3xl text-center space-y-4">
+            <div className="animate-fade-up mx-auto max-w-3xl text-center space-y-4">
               <div className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-950/20 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-rose-300">
                 <Layers className="h-3.5 w-3.5" />
                 <span>Verified Public Opinion Inquiries</span>

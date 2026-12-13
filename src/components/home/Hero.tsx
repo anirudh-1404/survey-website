@@ -6,10 +6,10 @@ export function Hero() {
     <section className="relative overflow-hidden border-b border-white/10 bg-[#090a0f]">
       {/* Subtle warm radial glow behind left text */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-60"
+        className="pointer-events-none absolute inset-0 animate-glow-pulse"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 18% 35%, rgba(225, 29, 72, 0.14), transparent 48%)",
+            "radial-gradient(circle at 18% 35%, rgba(225, 29, 72, 0.16), transparent 48%)",
         }}
       />
 
@@ -17,34 +17,34 @@ export function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
           {/* Left Content */}
           <div className="px-4 py-14 sm:px-6 sm:py-16 lg:col-span-6 lg:py-20 lg:pl-8 lg:pr-6 z-10">
-            <div className="inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[0.18em] text-rose-400 uppercase mb-4">
+            <div className="animate-fade-up inline-flex items-center gap-2.5 text-[11px] font-bold tracking-[0.18em] text-rose-400 uppercase mb-4">
               <span className="h-[2px] w-6 bg-rose-500 rounded-full" />
               <span>India&apos;s Public Opinion Platform</span>
             </div>
 
-            <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[52px] leading-[1.08]">
+            <h1 className="animate-fade-up delay-75 text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[52px] leading-[1.08]">
               News, Analysis &amp;{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-100 to-zinc-300">
                 Real Public Opinion
               </span>
             </h1>
 
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-zinc-300 sm:text-base">
+            <p className="animate-fade-up delay-150 mt-4 max-w-lg text-sm leading-relaxed text-zinc-300 sm:text-base">
               Vote on trending polls, read in-depth analysis, and join live
               discussions on the issues that matter to India.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+            <div className="animate-fade-up delay-225 mt-7 flex flex-wrap items-center gap-3.5">
               <Link
                 href="/polls"
-                className="inline-flex items-center gap-2 rounded-lg bg-rose-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-rose-900/30 transition-all hover:bg-rose-500 focus-visible:ring-2 focus-visible:ring-rose-500"
+                className="group inline-flex items-center gap-2 rounded-lg bg-rose-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-rose-900/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-rose-500 hover:shadow-rose-600/30 active:translate-y-0 focus-visible:ring-2 focus-visible:ring-rose-500"
               >
                 <span>Explore Polls</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <Link
                 href="/blogs"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-zinc-200 transition-all hover:bg-white/10 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-zinc-200 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10 hover:text-white active:translate-y-0"
               >
                 <span>Read Analysis</span>
               </Link>
@@ -60,7 +60,7 @@ export function Hero() {
               <img
                 src="/hero-india-gate.jpg"
                 alt="India Gate at sunset in New Delhi"
-                className="h-full w-full object-cover object-center"
+                className="animate-hero-image h-full w-full object-cover object-center"
               />
               {/* Rose/crimson sunset & dark edge blend */}
               <div className="absolute inset-0 bg-gradient-to-r from-[#090a0f] via-rose-950/25 to-transparent lg:w-1/3" />

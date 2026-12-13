@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BlogPost } from "@/types/blog";
 import { BookOpen, Clock, Calendar, ArrowRight, Image as ImageIcon } from "lucide-react";
+import { Reveal } from "@/components/ui/Reveal";
 
 interface RecentBlogsSectionProps {
   blogs: BlogPost[];
@@ -41,12 +42,13 @@ export function RecentBlogsSection({ blogs }: RecentBlogsSectionProps) {
         </div>
 
         {/* Blog Cards Grid */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {blogs.map((blog) => (
-            <article
-              key={blog.id}
-              className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#10121a] overflow-hidden transition-all duration-200 hover:border-white/20 hover:bg-[#131522] hover:shadow-lg"
-            >
+        <Reveal>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {blogs.map((blog) => (
+              <article
+                key={blog.id}
+                className="card-interactive group flex flex-col justify-between rounded-xl border border-white/10 bg-[#10121a] overflow-hidden hover:bg-[#131522]"
+              >
               {/* Optional Featured Image */}
               <Link href={`/blogs/${blog.slug}`} className="block overflow-hidden">
                 {blog.imageUrl ? (
@@ -119,7 +121,8 @@ export function RecentBlogsSection({ blogs }: RecentBlogsSectionProps) {
               </div>
             </article>
           ))}
-        </div>
+          </div>
+        </Reveal>
 
         {/* Bottom Entry Link */}
         <div className="mt-10 text-center">

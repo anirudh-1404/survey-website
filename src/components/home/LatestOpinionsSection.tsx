@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Poll } from "@/types/poll";
 import { ArrowRight, Calendar, BarChart3 } from "lucide-react";
+import { Reveal } from "@/components/ui/Reveal";
 
 interface LatestOpinionsSectionProps {
   polls: Poll[];
@@ -34,12 +35,12 @@ export function LatestOpinionsSection({ polls }: LatestOpinionsSectionProps) {
 
         {/* 4-Column Compact Horizontal Cards */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {polls.slice(0, 4).map((poll) => (
-            <Link
-              key={poll.id}
-              href={`/polls/${poll.id}`}
-              className="group flex items-stretch gap-3 rounded-xl border border-white/10 bg-[#10121a] p-2.5 transition-all hover:border-white/25 hover:bg-[#141724]"
-            >
+          {polls.slice(0, 4).map((poll, idx) => (
+            <Reveal key={poll.id} delayMs={idx * 70} className="h-full">
+              <Link
+                href={`/polls/${poll.id}`}
+                className="card-interactive group flex h-full items-stretch gap-3 rounded-xl border border-white/10 bg-[#10121a] p-2.5 hover:bg-[#141724]"
+              >
               {/* Left Thumbnail */}
               <div className="relative w-20 shrink-0 overflow-hidden rounded-lg bg-[#07080c]">
                 {poll.imageUrl ? (
@@ -79,10 +80,12 @@ export function LatestOpinionsSection({ polls }: LatestOpinionsSectionProps) {
                   </span>
                 </div>
               </div>
-            </Link>
+              </Link>
+            </Reveal>
           ))}
         </div>
       </div>
     </section>
   );
 }
+

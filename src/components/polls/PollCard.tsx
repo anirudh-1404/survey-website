@@ -11,7 +11,7 @@ export function PollCard({ poll }: PollCardProps) {
   const isOpen = poll.status === "Open" || poll.status === "Live";
 
   return (
-    <article className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#10121a] p-6 transition-all duration-200 hover:border-white/20 hover:bg-[#131522] hover:shadow-lg overflow-hidden">
+    <article className="card-interactive group flex flex-col justify-between rounded-xl border border-white/10 bg-[#10121a] p-6 hover:bg-[#131522] overflow-hidden">
       {/* Featured Lead Image or Graceful Placeholder */}
       <div className="-mx-6 -mt-6 mb-4">
         <PollImage

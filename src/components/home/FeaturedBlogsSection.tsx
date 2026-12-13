@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BlogPost } from "@/types/blog";
 import { Clock, Calendar, ArrowRight, Image as ImageIcon } from "lucide-react";
+import { Reveal } from "@/components/ui/Reveal";
 
 interface FeaturedBlogsSectionProps {
   blogs: BlogPost[];
@@ -36,10 +37,11 @@ export function FeaturedBlogsSection({ blogs }: FeaturedBlogsSectionProps) {
         </div>
 
         {/* Asymmetric Editorial Grid: 1 Lead Card + 3 Stacked Compact Cards */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
-          {/* Lead Card (Left 7 cols) */}
-          {leadBlog && (
-            <article className="lg:col-span-7 group rounded-xl border border-white/10 bg-[#10121a] overflow-hidden transition-all hover:border-white/25 hover:bg-[#141724]">
+        <Reveal>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
+            {/* Lead Card (Left 7 cols) */}
+            {leadBlog && (
+              <article className="card-interactive lg:col-span-7 group rounded-xl border border-white/10 bg-[#10121a] overflow-hidden hover:bg-[#141724]">
               <div className="grid grid-cols-1 sm:grid-cols-12 h-full">
                 <Link
                   href={`/blogs/${leadBlog.slug}`}
@@ -104,7 +106,7 @@ export function FeaturedBlogsSection({ blogs }: FeaturedBlogsSectionProps) {
               <Link
                 key={blog.id}
                 href={`/blogs/${blog.slug}`}
-                className="group flex flex-1 items-stretch gap-3.5 rounded-xl border border-white/10 bg-[#10121a] p-2.5 transition-all hover:border-white/25 hover:bg-[#141724]"
+                className="card-interactive group flex flex-1 items-stretch gap-3.5 rounded-xl border border-white/10 bg-[#10121a] p-2.5 hover:bg-[#141724]"
               >
                 <div className="relative w-28 sm:w-32 shrink-0 overflow-hidden rounded-lg bg-[#07080c]">
                   {blog.imageUrl ? (
@@ -149,6 +151,7 @@ export function FeaturedBlogsSection({ blogs }: FeaturedBlogsSectionProps) {
             ))}
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

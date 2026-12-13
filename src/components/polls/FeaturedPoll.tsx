@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Poll } from "@/types/poll";
 import { ArrowRight, Calendar } from "lucide-react";
 import { PollImage } from "@/components/polls/PollImage";
+import { Reveal } from "@/components/ui/Reveal";
 
 interface FeaturedPollProps {
   polls: Poll[];
@@ -35,11 +36,11 @@ export function FeaturedPoll({ polls }: FeaturedPollProps) {
 
         {/* 4-Card Image-First Polls Grid (No results/bars on homepage) */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {polls.slice(0, 4).map((poll) => (
-            <article
-              key={poll.id}
-              className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#10121a] overflow-hidden transition-all duration-200 hover:border-white/25 hover:bg-[#141724]"
-            >
+          {polls.slice(0, 4).map((poll, idx) => (
+            <Reveal key={poll.id} delayMs={idx * 75} className="h-full">
+              <article
+                className="card-interactive group flex h-full flex-col justify-between rounded-xl border border-white/10 bg-[#10121a] overflow-hidden hover:bg-[#141724]"
+              >
               <div>
                 <Link href={`/polls/${poll.id}`} className="relative block overflow-hidden">
                   <PollImage
@@ -87,7 +88,8 @@ export function FeaturedPoll({ polls }: FeaturedPollProps) {
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
-            </article>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

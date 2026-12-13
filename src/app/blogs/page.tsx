@@ -99,7 +99,7 @@ export default async function BlogsIndexPage({ searchParams }: BlogsPageProps) {
         {/* Header Hero Banner */}
         <header className="border-b border-white/10 bg-[#0a0c13] py-12 lg:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-3xl text-center space-y-4">
+            <div className="animate-fade-up mx-auto max-w-3xl text-center space-y-4">
               <div className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-950/20 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-rose-300">
                 <BookOpen className="h-3.5 w-3.5" />
                 <span>SayNow Research & Editorial Journal</span>
@@ -198,7 +198,7 @@ export default async function BlogsIndexPage({ searchParams }: BlogsPageProps) {
             <div className="space-y-12">
               {/* Lead Featured Article (if page 1) */}
               {page === 1 && featuredBlog && (
-                <article className="group relative rounded-2xl border border-white/10 bg-[#0d0f17] overflow-hidden shadow-2xl transition-all hover:border-white/20">
+                <article className="card-interactive animate-fade-up group relative rounded-2xl border border-white/10 bg-[#0d0f17] overflow-hidden shadow-2xl">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
                     {/* Featured Image */}
                     <div className="lg:col-span-7 relative aspect-[16/9] lg:aspect-auto min-h-[280px] sm:min-h-[360px] bg-[#07080c] overflow-hidden">
@@ -281,7 +281,7 @@ export default async function BlogsIndexPage({ searchParams }: BlogsPageProps) {
                 {(page === 1 ? remainingBlogs : blogs).map((blog) => (
                   <article
                     key={blog.id}
-                    className="group flex flex-col rounded-xl border border-white/10 bg-[#0d0f17] overflow-hidden shadow-lg hover:border-white/20 transition-all"
+                    className="card-interactive group flex flex-col rounded-xl border border-white/10 bg-[#0d0f17] overflow-hidden shadow-lg"
                   >
                     {/* Header Image */}
                     <Link
