@@ -41,27 +41,26 @@ export function FeaturedBlogsSection({ blogs }: FeaturedBlogsSectionProps) {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
             {/* Lead Card (Left 7 cols) */}
             {leadBlog && (
-              <article className="card-interactive lg:col-span-7 group rounded-xl border border-white/10 bg-[#10121a] overflow-hidden hover:bg-[#141724]">
-              <div className="grid grid-cols-1 sm:grid-cols-12 h-full">
+              <article className="card-interactive lg:col-span-7 group rounded-xl border border-white/10 bg-[#10121a] overflow-hidden hover:bg-[#141724] flex flex-col">
                 <Link
                   href={`/blogs/${leadBlog.slug}`}
-                  className="sm:col-span-6 relative aspect-[16/10] sm:aspect-auto min-h-[220px] bg-[#07080c] overflow-hidden block"
+                  className="relative w-full bg-[#07080c] border-b border-white/10 overflow-hidden block"
                 >
                   {leadBlog.imageUrl ? (
                     /* eslint-disable-next-line @next/next/no-img-element */
                     <img
                       src={leadBlog.imageUrl}
                       alt={leadBlog.imageAlt || leadBlog.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-auto max-h-[380px] object-contain mx-auto block transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-white/[0.02] text-zinc-600">
+                    <div className="flex aspect-[16/9] w-full items-center justify-center bg-white/[0.02] text-zinc-600">
                       <ImageIcon className="h-10 w-10 opacity-40" />
                     </div>
                   )}
                 </Link>
 
-                <div className="sm:col-span-6 p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                <div className="flex-1 p-5 sm:p-6 flex flex-col justify-between space-y-4">
                   <div className="space-y-3">
                     <span className="inline-block rounded bg-rose-600 px-2.5 py-0.5 text-[10px] font-bold text-white">
                       {leadBlog.category}
@@ -96,61 +95,60 @@ export function FeaturedBlogsSection({ blogs }: FeaturedBlogsSectionProps) {
                     </span>
                   </div>
                 </div>
-              </div>
-            </article>
-          )}
+              </article>
+            )}
 
-          {/* Stacked Side Cards (Right 5 cols) */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-            {sideBlogs.map((blog) => (
-              <Link
-                key={blog.id}
-                href={`/blogs/${blog.slug}`}
-                className="card-interactive group flex flex-1 items-stretch gap-3.5 rounded-xl border border-white/10 bg-[#10121a] p-2.5 hover:bg-[#141724]"
-              >
-                <div className="relative w-28 sm:w-32 shrink-0 overflow-hidden rounded-lg bg-[#07080c]">
-                  {blog.imageUrl ? (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img
-                      src={blog.imageUrl}
-                      alt={blog.imageAlt || blog.title}
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-white/[0.02] text-zinc-600">
-                      <ImageIcon className="h-6 w-6 opacity-40" />
+            {/* Stacked Side Cards (Right 5 cols) */}
+            <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+              {sideBlogs.map((blog) => (
+                <Link
+                  key={blog.id}
+                  href={`/blogs/${blog.slug}`}
+                  className="card-interactive group flex flex-1 items-center gap-3.5 rounded-xl border border-white/10 bg-[#10121a] p-3 hover:bg-[#141724]"
+                >
+                  <div className="relative aspect-[16/9] w-36 sm:w-44 shrink-0 overflow-hidden rounded-lg bg-[#07080c] flex items-center justify-center">
+                    {blog.imageUrl ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={blog.imageUrl}
+                        alt={blog.imageAlt || blog.title}
+                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-white/[0.02] text-zinc-600">
+                        <ImageIcon className="h-6 w-6 opacity-40" />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between py-0.5 min-w-0">
+                    <div className="space-y-1.5">
+                      <span className="inline-block rounded bg-rose-600/90 px-2 py-0.5 text-[10px] font-bold text-white">
+                        {blog.category}
+                      </span>
+                      <h3 className="text-xs sm:text-sm font-bold text-white group-hover:text-rose-200 leading-snug line-clamp-2">
+                        {blog.title}
+                      </h3>
                     </div>
-                  )}
-                </div>
 
-                <div className="flex flex-1 flex-col justify-between py-0.5 min-w-0">
-                  <div className="space-y-1.5">
-                    <span className="inline-block rounded bg-rose-600/90 px-2 py-0.5 text-[10px] font-bold text-white">
-                      {blog.category}
-                    </span>
-                    <h3 className="text-xs sm:text-sm font-bold text-white group-hover:text-rose-200 leading-snug line-clamp-2">
-                      {blog.title}
-                    </h3>
+                    <div className="mt-2 flex items-center gap-1.5 text-[10px] text-zinc-400">
+                      <Calendar className="h-3 w-3 text-zinc-500" />
+                      <span>
+                        {blog.publishedAt
+                          ? new Date(blog.publishedAt).toLocaleDateString("en-US", {
+                              month: "short",
+                              day: "numeric",
+                              year: "numeric",
+                            })
+                          : "Recent"}
+                      </span>
+                    </div>
                   </div>
-
-                  <div className="mt-1.5 flex items-center gap-1.5 text-[10px] text-zinc-400">
-                    <Calendar className="h-3 w-3 text-zinc-500" />
-                    <span>
-                      {blog.publishedAt
-                        ? new Date(blog.publishedAt).toLocaleDateString("en-US", {
-                            month: "short",
-                            day: "numeric",
-                            year: "numeric",
-                          })
-                        : "Recent"}
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
         </Reveal>
       </div>
     </section>

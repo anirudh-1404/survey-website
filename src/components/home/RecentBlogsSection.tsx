@@ -52,15 +52,14 @@ export function RecentBlogsSection({ blogs }: RecentBlogsSectionProps) {
               {/* Optional Featured Image */}
               <Link href={`/blogs/${blog.slug}`} className="block overflow-hidden">
                 {blog.imageUrl ? (
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#090a0f] border-b border-white/10">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#07080c] border-b border-white/10 flex items-center justify-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={blog.imageUrl}
                       alt={blog.imageAlt || blog.title}
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#10121a] via-transparent to-transparent" />
                   </div>
                 ) : (
                   <div className="flex aspect-[16/9] w-full items-center justify-center bg-white/[0.02] border-b border-white/10 text-zinc-600">

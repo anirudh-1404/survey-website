@@ -36,17 +36,17 @@ export function Hero() {
 
             <div className="animate-fade-up delay-225 mt-7 flex flex-wrap items-center gap-3.5">
               <Link
-                href="/polls"
+                href="/blogs"
                 className="group inline-flex items-center gap-2 rounded-lg bg-rose-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-rose-900/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-rose-500 hover:shadow-rose-600/30 active:translate-y-0 focus-visible:ring-2 focus-visible:ring-rose-500"
               >
-                <span>Explore Polls</span>
+                <span>Read Analysis</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <Link
-                href="/blogs"
+                href="/polls"
                 className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-zinc-200 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10 hover:text-white active:translate-y-0"
               >
-                <span>Read Analysis</span>
+                <span>Explore Polls</span>
               </Link>
             </div>
           </div>

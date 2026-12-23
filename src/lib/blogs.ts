@@ -124,6 +124,24 @@ export async function getPublishedBlogs(options?: {
 }
 
 /**
+ * Retrieve top active blog categories with live published counts for the homepage bar.
+ */
+export async function getTopBlogCategories(
+  limit = 7
+): Promise<{ category: string; count: number }[]> {
+  await connectToDatabase();
+
+  const rows = await BlogModel.aggregate<{ _id: string; count: number }>([
+    { $match: { status: "published", category: { $exists: true, $ne: "" } } },
+    { $group: { _id: "$category", count: { $sum: 1 } } },
+    { $sort: { count: -1 } },
+    { $limit: limit },
+  ]);
+
+  return rows.map((r) => ({ category: r._id, count: r.count }));
+}
+
+/**
  * Retrieve a published blog by unique slug.
  * Strictly returns null if draft, unpublished, or nonexistent.
  */

@@ -3,15 +3,12 @@ import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/home/Hero";
 import { TrendingTopicsBar } from "@/components/home/TrendingTopicsBar";
 import { HowItWorks } from "@/components/home/HowItWorks";
-import { FeaturedPoll } from "@/components/polls/FeaturedPoll";
-import { LatestOpinionsSection } from "@/components/home/LatestOpinionsSection";
 import { LatestPollsSection } from "@/components/polls/LatestPollsSection";
-import { MostVotedPollsSection } from "@/components/home/MostVotedPollsSection";
 import { FeaturedBlogsSection } from "@/components/home/FeaturedBlogsSection";
 import { AboutPulse } from "@/components/home/AboutPulse";
 import { RecentBlogsSection } from "@/components/home/RecentBlogsSection";
-import { getPublishedPolls, getTopPollCategories } from "@/lib/polls";
-import { getPublishedBlogs } from "@/lib/blogs";
+import { getPublishedPolls } from "@/lib/polls";
+import { getPublishedBlogs, getTopBlogCategories } from "@/lib/blogs";
 import { BlogPost } from "@/types/blog";
 import { Poll } from "@/types/poll";
 import { AdBanner } from "@/components/ads/AdBanner";
@@ -55,23 +52,20 @@ export const instant = false;
 
 export default async function HomePage() {
   await connection();
-  let featuredPolls: Poll[] = [];
   let latestPolls: Poll[] = [];
   let featuredBlogs: BlogPost[] = [];
   let recentBlogs: BlogPost[] = [];
-  let topCategories: { category: string; count: number }[] = [];
+  let topBlogCategories: { category: string; count: number }[] = [];
 
   try {
-    const [dbPublished, blogsRes, dbCategories] = await Promise.all([
-      getPublishedPolls({ limit: 16, sort: "latest" }),
+    const [dbPublished, blogsRes, dbBlogCategories] = await Promise.all([
+      getPublishedPolls({ limit: 9, sort: "latest" }),
       getPublishedBlogs({ limit: 10 }),
-      getTopPollCategories(6),
+      getTopBlogCategories(7),
     ]);
 
     if (dbPublished && dbPublished.length > 0) {
-      featuredPolls = dbPublished.slice(0, 4);
-      const remaining = dbPublished.slice(4);
-      latestPolls = remaining.length > 0 ? remaining : dbPublished;
+      latestPolls = dbPublished;
     }
 
     if (blogsRes && blogsRes.blogs) {
@@ -79,8 +73,8 @@ export default async function HomePage() {
       recentBlogs = blogsRes.blogs.slice(4, 10);
     }
 
-    if (dbCategories && dbCategories.length > 0) {
-      topCategories = dbCategories;
+    if (dbBlogCategories && dbBlogCategories.length > 0) {
+      topBlogCategories = dbBlogCategories;
     }
   } catch {
     // Graceful fallback if database connection is temporarily degraded
@@ -94,11 +88,6 @@ export default async function HomePage() {
     description:
       "An independent, modern public-opinion platform where verified citizens debate and vote on news-shaping issues, policy developments, and global affairs.",
   };
-
-  const mostVotedPolls = [...latestPolls]
-    .filter((p) => (p.totalVotes || 0) > 0)
-    .sort((a, b) => (b.totalVotes || 0) - (a.totalVotes || 0))
-    .slice(0, 3);
 
   return (
     <div className="flex min-h-screen flex-col bg-[#090a0f] text-zinc-100">
@@ -116,32 +105,27 @@ export default async function HomePage() {
         {/* 2. Split Hero Section */}
         <Hero />
 
-        {/* 2.5 Active Topics Strip (Real DB Categories & Counts) */}
-        <TrendingTopicsBar categories={topCategories} />
+        {/* 2.5 Blog Categories Strip (Real DB Categories & Counts) */}
+        <TrendingTopicsBar
+          categories={topBlogCategories}
+          basePath="/blogs"
+          label="Analysis Topics:"
+        />
 
-        {/* 3. Featured Polls Section (4 Latest Polls, no results on homepage) */}
-        {featuredPolls.length > 0 && <FeaturedPoll polls={featuredPolls} />}
-
-        {/* 3.25 Latest Polls Compact Row (Next 4 Polls) */}
-        {latestPolls.length > 0 && <LatestOpinionsSection polls={latestPolls} />}
-
-        {/* 3.5 Featured Analysis Section (Asymmetric 4 Latest Blogs) */}
+        {/* 3. Featured Analysis Section (Asymmetric 4 Latest Blogs) */}
         {featuredBlogs.length > 0 && <FeaturedBlogsSection blogs={featuredBlogs} />}
 
-        {/* 4. Filterable Polls Archive Section (Database-Backed) */}
-        <LatestPollsSection polls={latestPolls} />
-
-        {/* 4.5 Most Voted Polls Section */}
-        <MostVotedPollsSection polls={mostVotedPolls} />
+        {/* 4. Recent Editorial Blogs & Publications */}
+        <RecentBlogsSection blogs={recentBlogs} />
 
         {/* 5. About PULSE Section */}
         <AboutPulse />
 
-        {/* 6. Recent Editorial Blogs & Publications Entry */}
-        <RecentBlogsSection blogs={recentBlogs} />
-
-        {/* 7. Methodology / How It Works */}
+        {/* 6. Methodology / How It Works */}
         <HowItWorks />
+
+        {/* 7. Public Opinion Polls Section (At the end of Homepage) */}
+        {latestPolls.length > 0 && <LatestPollsSection polls={latestPolls} />}
       </main>
 
       {/* 8. Footer */}

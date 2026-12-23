@@ -287,12 +287,12 @@ export default async function BlogPostDetailPage({ params }: BlogPageProps) {
 
           {/* Optional Featured Image */}
           {blog.imageUrl && (
-            <figure className="relative aspect-[21/10] sm:aspect-[21/9] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#07080c] shadow-2xl">
+            <figure className="relative w-full overflow-hidden rounded-2xl border border-white/10 bg-[#07080c] shadow-2xl">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={blog.imageUrl}
                 alt={blog.imageAlt || blog.title}
-                className="h-full w-full object-cover"
+                className="w-full h-auto max-h-[640px] object-contain mx-auto block"
                 loading="eager"
               />
               {blog.imageAlt && (
@@ -378,14 +378,14 @@ export default async function BlogPostDetailPage({ params }: BlogPageProps) {
                   {/* Article Cover Image */}
                   <Link
                     href={`/blogs/${rel.slug}`}
-                    className="relative aspect-[16/9] w-full overflow-hidden bg-[#07080c] block"
+                    className="relative aspect-[16/9] w-full overflow-hidden bg-[#07080c] flex items-center justify-center"
                   >
                     {rel.imageUrl ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img
                         src={rel.imageUrl}
                         alt={rel.imageAlt || rel.title}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                         loading="lazy"
                       />
                     ) : (

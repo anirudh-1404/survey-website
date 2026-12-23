@@ -201,23 +201,22 @@ export default async function BlogsIndexPage({ searchParams }: BlogsPageProps) {
                 <article className="card-interactive animate-fade-up group relative rounded-2xl border border-white/10 bg-[#0d0f17] overflow-hidden shadow-2xl">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
                     {/* Featured Image */}
-                    <div className="lg:col-span-7 relative aspect-[16/9] lg:aspect-auto min-h-[280px] sm:min-h-[360px] bg-[#07080c] overflow-hidden">
+                    <div className="lg:col-span-7 relative aspect-[16/9] lg:aspect-auto flex items-center justify-center bg-[#07080c] overflow-hidden">
                       {featuredBlog.imageUrl ? (
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img
                           src={featuredBlog.imageUrl}
                           alt={featuredBlog.imageAlt || featuredBlog.title}
-                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.02]"
                         />
                       ) : (
-                        <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-rose-950/20 via-[#0a0c14] to-[#121524] p-8 text-center">
+                        <div className="flex h-full w-full min-h-[280px] flex-col items-center justify-center bg-gradient-to-br from-rose-950/20 via-[#0a0c14] to-[#121524] p-8 text-center">
                           <BookOpen className="h-12 w-12 text-rose-500/40 mb-3" />
                           <span className="text-xs font-semibold text-zinc-500 uppercase tracking-widest">
                             SayNow Research Lead
                           </span>
                         </div>
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0d0f17] via-transparent to-transparent lg:hidden" />
                       <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-rose-600/90 backdrop-blur-md px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-lg">
                         <Sparkles className="h-3 w-3" />
                         <span>Lead Feature</span>
@@ -286,14 +285,14 @@ export default async function BlogsIndexPage({ searchParams }: BlogsPageProps) {
                     {/* Header Image */}
                     <Link
                       href={`/blogs/${blog.slug}`}
-                      className="relative aspect-[16/9] w-full overflow-hidden bg-[#07080c] block"
+                      className="relative aspect-[16/9] w-full overflow-hidden bg-[#07080c] flex items-center justify-center"
                     >
                       {blog.imageUrl ? (
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img
                           src={blog.imageUrl}
                           alt={blog.imageAlt || blog.title}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                           loading="lazy"
                         />
                       ) : (

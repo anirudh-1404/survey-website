@@ -8,9 +8,15 @@ interface CategoryCount {
 
 interface TrendingTopicsBarProps {
   categories: CategoryCount[];
+  basePath?: "/blogs" | "/polls";
+  label?: string;
 }
 
-export function TrendingTopicsBar({ categories }: TrendingTopicsBarProps) {
+export function TrendingTopicsBar({
+  categories,
+  basePath = "/blogs",
+  label = "Analysis Topics:",
+}: TrendingTopicsBarProps) {
   if (!categories || categories.length === 0) {
     return null;
   }
@@ -21,14 +27,14 @@ export function TrendingTopicsBar({ categories }: TrendingTopicsBarProps) {
         <div className="flex items-center gap-4 overflow-x-auto py-3 text-xs no-scrollbar">
           <div className="flex items-center gap-1.5 font-semibold text-rose-400 shrink-0">
             <Layers className="h-3.5 w-3.5 text-rose-500" />
-            <span>Active Topics:</span>
+            <span>{label}</span>
           </div>
 
           <div className="flex items-center divide-x divide-white/10">
             {categories.map((item) => (
               <Link
                 key={item.category}
-                href={`/polls?category=${encodeURIComponent(item.category)}`}
+                href={`${basePath}?category=${encodeURIComponent(item.category)}`}
                 className="px-3.5 text-zinc-300 hover:text-white transition-colors shrink-0 font-medium inline-flex items-center gap-1.5"
               >
                 <span>{item.category}</span>
