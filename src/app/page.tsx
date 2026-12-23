@@ -5,18 +5,21 @@ import { TrendingTopicsBar } from "@/components/home/TrendingTopicsBar";
 import { FeaturedBlogsSection } from "@/components/home/FeaturedBlogsSection";
 import { RecentBlogsSection } from "@/components/home/RecentBlogsSection";
 import { EditorialTrustStrip } from "@/components/home/EditorialTrustStrip";
+import { LatestPollsSection } from "@/components/polls/LatestPollsSection";
 import { getPublishedBlogs, getTopBlogCategories } from "@/lib/blogs";
+import { getPublishedPolls } from "@/lib/polls";
 import { BlogPost } from "@/types/blog";
+import { Poll } from "@/types/poll";
 import { AdBanner } from "@/components/ads/AdBanner";
 import { connection } from "next/server";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "SayNow — Independent News Analysis, Policy Explainers & Civic Journalism",
+    absolute: "SayNow — Independent News Analysis, Policy Explainers & Public Opinion",
   },
   description:
-    "In-depth, non-partisan policy analysis, data-backed explainers, and civic journalism for India in English, Hindi, and Punjabi.",
+    "In-depth, non-partisan policy analysis, data-backed explainers, and public opinion polls for India in English, Hindi, and Punjabi.",
   alternates: {
     canonical: "https://saynow.in/",
   },
@@ -32,9 +35,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "SayNow — Independent News Analysis, Policy Explainers & Civic Journalism",
+    title: "SayNow — Independent News Analysis, Policy Explainers & Public Opinion",
     description:
-      "In-depth, non-partisan policy analysis, data-backed explainers, and civic journalism for India in English, Hindi, and Punjabi.",
+      "In-depth, non-partisan policy analysis, data-backed explainers, and public opinion polls for India in English, Hindi, and Punjabi.",
     url: "https://saynow.in/",
     siteName: "SayNow",
     type: "website",
@@ -48,15 +51,21 @@ export const instant = false;
 
 export default async function HomePage() {
   await connection();
+  let latestPolls: Poll[] = [];
   let featuredBlogs: BlogPost[] = [];
   let recentBlogs: BlogPost[] = [];
   let topBlogCategories: { category: string; count: number }[] = [];
 
   try {
-    const [blogsRes, dbBlogCategories] = await Promise.all([
+    const [dbPublishedPolls, blogsRes, dbBlogCategories] = await Promise.all([
+      getPublishedPolls({ limit: 6, sort: "latest" }),
       getPublishedBlogs({ limit: 14 }),
       getTopBlogCategories(7),
     ]);
+
+    if (dbPublishedPolls && dbPublishedPolls.length > 0) {
+      latestPolls = dbPublishedPolls;
+    }
 
     if (blogsRes && blogsRes.blogs) {
       featuredBlogs = blogsRes.blogs.slice(0, 5);
@@ -108,7 +117,10 @@ export default async function HomePage() {
         {/* 4. Recent Editorial Blogs & Publications */}
         <RecentBlogsSection blogs={recentBlogs} />
 
-        {/* 5. Editorial Standards & Trust Strip */}
+        {/* 5. Latest Public Opinion Polls (6 Polls below Analysis) */}
+        {latestPolls.length > 0 && <LatestPollsSection polls={latestPolls} />}
+
+        {/* 6. Editorial Standards & Trust Strip */}
         <EditorialTrustStrip />
       </main>
 

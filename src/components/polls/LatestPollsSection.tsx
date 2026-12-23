@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Link from "next/link";
 import { Poll, PollCategory, DEFAULT_POLL_CATEGORIES } from "@/types/poll";
 import { PollCard } from "./PollCard";
-import { Filter, Layers } from "lucide-react";
+import { Filter, Layers, ArrowRight } from "lucide-react";
 import { AdBanner } from "@/components/ads/AdBanner";
 
 interface LatestPollsSectionProps {
@@ -32,6 +33,15 @@ export function LatestPollsSection({ polls }: LatestPollsSectionProps) {
     }
     return list;
   }, [polls]);
+
+  const hasClosedPolls = useMemo(
+    () => polls.some((poll) => poll.status === "Closed"),
+    [polls]
+  );
+
+  const statusOptions = hasClosedPolls
+    ? (["All", "Open", "Closed"] as const)
+    : (["All", "Open"] as const);
 
   const filteredPolls = useMemo(() => {
     return polls.filter((poll) => {
@@ -67,7 +77,7 @@ export function LatestPollsSection({ polls }: LatestPollsSectionProps) {
           <div className="flex items-center gap-2 text-xs">
             <span className="text-zinc-400">Filter by status:</span>
             <div className="inline-flex rounded-lg border border-white/10 bg-[#12141f] p-1">
-              {(["All", "Open", "Closed"] as const).map((status) => (
+              {statusOptions.map((status) => (
                 <button
                   key={status}
                   type="button"
@@ -140,6 +150,16 @@ export function LatestPollsSection({ polls }: LatestPollsSectionProps) {
             )}
           </div>
         )}
+        {/* Bottom Entry Link */}
+        <div className="mt-10 text-center">
+          <Link
+            href="/polls"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-6 py-2.5 text-xs font-semibold text-zinc-200 hover:bg-white/10 hover:text-white transition-colors"
+          >
+            <span>Explore All Public Opinion Polls</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
       </div>
     </section>
   );
