@@ -12,9 +12,9 @@ export function Footer() {
           <div className="space-y-4 md:col-span-2">
             <SayNowLogo iconClassName="h-7 w-7" textClassName="text-xl" />
             <p className="max-w-sm text-sm leading-relaxed text-zinc-400">
-              An independent, non-partisan civic-opinion platform for India —
-              running public polls and explainers in English, हिन्दी, and
-              ਪੰਜਾਬੀ.
+              An independent, non-partisan news analysis and civic journalism
+              platform for India — publishing source-backed explainers and
+              public opinion in English, हिन्दी, and ਪੰਜਾਬੀ.
             </p>
           </div>
 
@@ -25,18 +25,18 @@ export function Footer() {
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/polls" className="transition-colors hover:text-white">
-                  Polls
-                </Link>
-              </li>
-              <li>
                 <Link href="/blogs" className="transition-colors hover:text-white">
                   Analysis
                 </Link>
               </li>
               <li>
+                <Link href="/polls" className="transition-colors hover:text-white">
+                  Polls
+                </Link>
+              </li>
+              <li>
                 <Link
-                  href="/polls?category=Politics+%26+Governance"
+                  href="/blogs?category=Policy"
                   className="transition-colors hover:text-white"
                 >
                   Topics

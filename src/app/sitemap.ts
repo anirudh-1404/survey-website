@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { connectToDatabase } from "@/lib/mongodb";
-import { PollModel } from "@/models/Poll";
 import { BlogModel } from "@/models/Blog";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -13,12 +12,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "daily",
       priority: 1.0,
-    },
-    {
-      url: `${siteUrl}/polls`,
-      lastModified: new Date(),
-      changeFrequency: "hourly",
-      priority: 0.9,
     },
     {
       url: `${siteUrl}/blogs`,
@@ -66,31 +59,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     await connectToDatabase();
-    // Strictly published polls and blogs only! Never drafts or unverified content.
-    const [publishedPolls, publishedBlogs] = await Promise.all([
-      PollModel.find({ status: "published" })
-        .select("slug updatedAt publishedAt")
-        .lean(),
-      BlogModel.find({ status: "published" })
-        .select("slug updatedAt publishedAt")
-        .lean(),
-    ]);
-
-    const pollRoutes: MetadataRoute.Sitemap = publishedPolls.map((poll) => ({
-      url: `${siteUrl}/polls/${poll.slug}`,
-      lastModified: poll.updatedAt || poll.publishedAt || new Date(),
-      changeFrequency: "hourly",
-      priority: 0.8,
-    }));
+    // Index strictly published editorial blogs & static editorial pages.
+    // Poll pages are excluded from the sitemap to prevent thin-content signals.
+    const publishedBlogs = await BlogModel.find({ status: "published" })
+      .select("slug updatedAt publishedAt")
+      .lean();
 
     const blogRoutes: MetadataRoute.Sitemap = publishedBlogs.map((blog) => ({
       url: `${siteUrl}/blogs/${blog.slug}`,
       lastModified: blog.updatedAt || blog.publishedAt || new Date(),
       changeFrequency: "weekly",
-      priority: 0.8,
+      priority: 0.9,
     }));
 
-    return [...staticRoutes, ...pollRoutes, ...blogRoutes];
+    return [...staticRoutes, ...blogRoutes];
   } catch {
     // If DB is unreachable during static compilation, return safe static routes
     return staticRoutes;

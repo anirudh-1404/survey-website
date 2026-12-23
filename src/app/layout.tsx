@@ -18,17 +18,17 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "SayNow — Public Opinion on Global Issues",
+    default: "SayNow — Independent News Analysis, Policy Explainers & Civic Journalism",
     template: "%s | SayNow",
   },
   description:
-    "An independent, modern public-opinion platform where verified citizens debate and vote on news-shaping issues, policy developments, and global affairs.",
+    "In-depth, non-partisan policy analysis, data-backed explainers, and civic journalism for India in English, Hindi, and Punjabi.",
   keywords: [
-    "public opinion",
-    "news polling",
-    "policy debate",
-    "global surveys",
-    "civic sentiment",
+    "India policy analysis",
+    "news explainers",
+    "Punjab politics",
+    "civic journalism",
+    "data-backed reporting",
     "SayNow",
   ],
   authors: [{ name: "SayNow Editorial Team" }],
@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     canonical: "https://saynow.in/",
   },
   openGraph: {
-    title: "SayNow — Public Opinion on Global Issues",
+    title: "SayNow — Independent News Analysis, Policy Explainers & Civic Journalism",
     description:
-      "An independent, modern public-opinion platform where verified citizens debate and vote on news-shaping issues, policy developments, and global affairs.",
+      "In-depth, non-partisan policy analysis, data-backed explainers, and civic journalism for India in English, Hindi, and Punjabi.",
     url: "https://saynow.in/",
     siteName: "SayNow",
     type: "website",
@@ -46,9 +46,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SayNow — Public Opinion on Global Issues",
+    title: "SayNow — Independent News Analysis, Policy Explainers & Civic Journalism",
     description:
-      "An independent, modern public-opinion platform where verified citizens debate and vote on news-shaping issues, policy developments, and global affairs.",
+      "In-depth, non-partisan policy analysis, data-backed explainers, and civic journalism for India in English, Hindi, and Punjabi.",
   },
   robots: {
     index: true,

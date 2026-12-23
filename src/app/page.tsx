@@ -2,25 +2,21 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/home/Hero";
 import { TrendingTopicsBar } from "@/components/home/TrendingTopicsBar";
-import { HowItWorks } from "@/components/home/HowItWorks";
-import { LatestPollsSection } from "@/components/polls/LatestPollsSection";
 import { FeaturedBlogsSection } from "@/components/home/FeaturedBlogsSection";
-import { AboutPulse } from "@/components/home/AboutPulse";
 import { RecentBlogsSection } from "@/components/home/RecentBlogsSection";
-import { getPublishedPolls } from "@/lib/polls";
+import { EditorialTrustStrip } from "@/components/home/EditorialTrustStrip";
 import { getPublishedBlogs, getTopBlogCategories } from "@/lib/blogs";
 import { BlogPost } from "@/types/blog";
-import { Poll } from "@/types/poll";
 import { AdBanner } from "@/components/ads/AdBanner";
 import { connection } from "next/server";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "SayNow — Public Opinion on Global Issues",
+    absolute: "SayNow — Independent News Analysis, Policy Explainers & Civic Journalism",
   },
   description:
-    "An independent, modern public-opinion platform where verified citizens debate and vote on news-shaping issues, policy developments, and global affairs.",
+    "In-depth, non-partisan policy analysis, data-backed explainers, and civic journalism for India in English, Hindi, and Punjabi.",
   alternates: {
     canonical: "https://saynow.in/",
   },
@@ -36,9 +32,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "SayNow — Public Opinion on Global Issues",
+    title: "SayNow — Independent News Analysis, Policy Explainers & Civic Journalism",
     description:
-      "An independent, modern public-opinion platform where verified citizens debate and vote on news-shaping issues, policy developments, and global affairs.",
+      "In-depth, non-partisan policy analysis, data-backed explainers, and civic journalism for India in English, Hindi, and Punjabi.",
     url: "https://saynow.in/",
     siteName: "SayNow",
     type: "website",
@@ -52,25 +48,19 @@ export const instant = false;
 
 export default async function HomePage() {
   await connection();
-  let latestPolls: Poll[] = [];
   let featuredBlogs: BlogPost[] = [];
   let recentBlogs: BlogPost[] = [];
   let topBlogCategories: { category: string; count: number }[] = [];
 
   try {
-    const [dbPublished, blogsRes, dbBlogCategories] = await Promise.all([
-      getPublishedPolls({ limit: 9, sort: "latest" }),
-      getPublishedBlogs({ limit: 10 }),
+    const [blogsRes, dbBlogCategories] = await Promise.all([
+      getPublishedBlogs({ limit: 14 }),
       getTopBlogCategories(7),
     ]);
 
-    if (dbPublished && dbPublished.length > 0) {
-      latestPolls = dbPublished;
-    }
-
     if (blogsRes && blogsRes.blogs) {
-      featuredBlogs = blogsRes.blogs.slice(0, 4);
-      recentBlogs = blogsRes.blogs.slice(4, 10);
+      featuredBlogs = blogsRes.blogs.slice(0, 5);
+      recentBlogs = blogsRes.blogs.slice(5, 14);
     }
 
     if (dbBlogCategories && dbBlogCategories.length > 0) {
@@ -86,7 +76,7 @@ export default async function HomePage() {
     name: "SayNow",
     url: "https://saynow.in/",
     description:
-      "An independent, modern public-opinion platform where verified citizens debate and vote on news-shaping issues, policy developments, and global affairs.",
+      "In-depth, non-partisan policy analysis, data-backed explainers, and civic journalism for India in English, Hindi, and Punjabi.",
   };
 
   return (
@@ -112,23 +102,17 @@ export default async function HomePage() {
           label="Analysis Topics:"
         />
 
-        {/* 3. Featured Analysis Section (Asymmetric 4 Latest Blogs) */}
+        {/* 3. Featured Analysis Section (1 Lead + 4 Compact Side Cards) */}
         {featuredBlogs.length > 0 && <FeaturedBlogsSection blogs={featuredBlogs} />}
 
         {/* 4. Recent Editorial Blogs & Publications */}
         <RecentBlogsSection blogs={recentBlogs} />
 
-        {/* 5. About PULSE Section */}
-        <AboutPulse />
-
-        {/* 6. Methodology / How It Works */}
-        <HowItWorks />
-
-        {/* 7. Public Opinion Polls Section (At the end of Homepage) */}
-        {latestPolls.length > 0 && <LatestPollsSection polls={latestPolls} />}
+        {/* 5. Editorial Standards & Trust Strip */}
+        <EditorialTrustStrip />
       </main>
 
-      {/* 8. Footer */}
+      {/* 6. Footer */}
       <Footer />
     </div>
   );

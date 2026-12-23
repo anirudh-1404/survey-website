@@ -13,7 +13,7 @@ export function FeaturedBlogsSection({ blogs }: FeaturedBlogsSectionProps) {
   }
 
   const leadBlog = blogs[0];
-  const sideBlogs = blogs.slice(1, 4);
+  const sideBlogs = blogs.slice(1, 5);
 
   return (
     <section className="py-10 lg:py-14 bg-[#090a0f]">
@@ -36,9 +36,9 @@ export function FeaturedBlogsSection({ blogs }: FeaturedBlogsSectionProps) {
           </Link>
         </div>
 
-        {/* Asymmetric Editorial Grid: 1 Lead Card + 3 Stacked Compact Cards */}
+        {/* Asymmetric Editorial Grid: 1 Lead Card + up to 4 Compact Side Cards */}
         <Reveal>
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
             {/* Lead Card (Left 7 cols) */}
             {leadBlog && (
               <article className="card-interactive lg:col-span-7 group rounded-xl border border-white/10 bg-[#10121a] overflow-hidden hover:bg-[#141724] flex flex-col">
@@ -98,15 +98,15 @@ export function FeaturedBlogsSection({ blogs }: FeaturedBlogsSectionProps) {
               </article>
             )}
 
-            {/* Stacked Side Cards (Right 5 cols) */}
-            <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+            {/* Stacked Compact Side Cards (Right 5 cols) */}
+            <div className="lg:col-span-5 flex flex-col gap-3">
               {sideBlogs.map((blog) => (
                 <Link
                   key={blog.id}
                   href={`/blogs/${blog.slug}`}
-                  className="card-interactive group flex flex-1 items-center gap-3.5 rounded-xl border border-white/10 bg-[#10121a] p-3 hover:bg-[#141724]"
+                  className="card-interactive group flex items-center gap-3.5 rounded-xl border border-white/10 bg-[#10121a] p-2.5 hover:bg-[#141724]"
                 >
-                  <div className="relative aspect-[16/9] w-36 sm:w-44 shrink-0 overflow-hidden rounded-lg bg-[#07080c] flex items-center justify-center">
+                  <div className="relative aspect-[16/9] w-32 sm:w-40 shrink-0 overflow-hidden rounded-lg bg-[#07080c] flex items-center justify-center">
                     {blog.imageUrl ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img

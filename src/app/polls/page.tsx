@@ -40,6 +40,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: absoluteUrl("/polls"),
   },
+  robots: {
+    index: false,
+    follow: true,
+  },
   openGraph: {
     title: "Public Opinion Polls Archive | SayNow",
     description:

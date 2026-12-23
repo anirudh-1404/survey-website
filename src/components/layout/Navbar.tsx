@@ -16,8 +16,8 @@ import { toast } from "sonner";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Polls", href: "/polls" },
   { label: "Analysis", href: "/blogs" },
+  { label: "Polls", href: "/polls" },
   { label: "About", href: "/about-us" },
   { label: "Contact", href: "/contact-us" },
 ];
@@ -173,9 +173,9 @@ export function Navbar() {
               <Link
                 key={lang.id}
                 href={
-                  pathname.startsWith("/blogs")
-                    ? `/blogs?lang=${lang.id}`
-                    : `/polls?lang=${lang.id}`
+                  pathname.startsWith("/polls")
+                    ? `/polls?lang=${lang.id}`
+                    : `/blogs?lang=${lang.id}`
                 }
                 className="rounded-md px-2 py-1 font-medium text-zinc-400 hover:bg-white/5 hover:text-white transition-colors"
               >
@@ -307,9 +307,9 @@ export function Navbar() {
                   <Link
                     key={lang.id}
                     href={
-                      pathname.startsWith("/blogs")
-                        ? `/blogs?lang=${lang.id}`
-                        : `/polls?lang=${lang.id}`
+                      pathname.startsWith("/polls")
+                        ? `/polls?lang=${lang.id}`
+                        : `/blogs?lang=${lang.id}`
                     }
                     onClick={() => setMobileMenuOpen(false)}
                     className="rounded-md border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-zinc-300 hover:bg-white/10 hover:text-white"
